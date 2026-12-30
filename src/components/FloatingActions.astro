@@ -99,11 +99,13 @@ const iconPaths: Record<IconName, string[]> = {
 
 <script>
   const backToTop = document.querySelector('[data-back-to-top]');
+  const floatingActions = document.querySelector('.floating-actions');
 
   if (backToTop instanceof HTMLButtonElement) {
     const updateVisibility = () => {
       const visible = window.scrollY > 240;
       backToTop.toggleAttribute('data-visible', visible);
+      floatingActions?.toggleAttribute('data-back-to-top-visible', visible);
       backToTop.setAttribute('aria-hidden', String(!visible));
       backToTop.tabIndex = visible ? 0 : -1;
     };

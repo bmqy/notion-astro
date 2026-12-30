@@ -1774,6 +1774,7 @@ body.agent-dialog-open {
 }
 
 .floating-actions {
+  --back-to-top-shift: 56px;
   position: fixed;
   right: 16px;
   bottom: 24px;
@@ -1785,6 +1786,12 @@ body.agent-dialog-open {
 .floating-actions-group {
   display: grid;
   gap: 14px;
+  transform: translateY(0);
+  transition: transform 0.2s ease;
+}
+
+.floating-actions:not([data-back-to-top-visible]) .floating-actions-group {
+  transform: translateY(var(--back-to-top-shift));
 }
 
 .floating-action {
@@ -2186,6 +2193,7 @@ body.agent-dialog-open {
   }
 
   .floating-actions {
+    --back-to-top-shift: 48px;
     right: max(12px, env(safe-area-inset-right));
     bottom: max(18px, env(safe-area-inset-bottom));
     gap: 12px;
