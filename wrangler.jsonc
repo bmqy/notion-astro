@@ -1,0 +1,46 @@
+{
+  "name": "notion-astro",
+  "compatibility_date": "2026-09-18",
+  "compatibility_flags": ["nodejs_compat"],
+  "keep_vars": true,
+  "main": "./src/worker.ts",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/",
+      "/about*",
+      "/archive*",
+      "/category*",
+      "/friends*",
+      "/tag*",
+      "/page*",
+      "/*.html",
+      "/api/*",
+      "/feed.xml",
+      "/sitemap.xml",
+      "/ads.txt",
+      "/robots.txt",
+      "/llms.txt",
+      "/_image",
+      "/_server-islands/*",
+      "/__sync*"
+    ]
+  },
+  "r2_buckets": [
+    {
+      "binding": "CONTENT_BUCKET",
+      "bucket_name": "notion-astro-content"
+    }
+  ],
+  "triggers": {
+    "crons": ["*/30 * * * *"]
+  },
+  "workflows": [
+    {
+      "name": "notion-content-sync",
+      "binding": "NOTION_SYNC_WORKFLOW",
+      "class_name": "NotionContentSyncWorkflow"
+    }
+  ]
+}

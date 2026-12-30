@@ -1,0 +1,25 @@
+{
+  "name": "notion-astro-blog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "dev:stop": "astro dev stop",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "update:readme": "node scripts/update-readme.mjs"
+  },
+  "dependencies": {
+    "@astrojs/rss": "latest",
+    "@notionhq/client": "latest",
+    "astro": "^7.3.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@astrojs/cloudflare": "^14.3.2",
+    "typescript": "latest",
+    "wrangler": "latest"
+  }
+}

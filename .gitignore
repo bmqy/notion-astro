@@ -1,0 +1,9 @@
+node_modules/
+*systemdrive*
+dist/
+temp/
+.astro/
+.wrangler/
+.env
+.env.local
+*.log

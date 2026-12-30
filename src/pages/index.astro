@@ -1,0 +1,112 @@
+---
+import Pagination from '@/components/Pagination.astro';
+import PostStats from '@/components/PostStats.astro';
+import TaxonomyPanel from '@/components/TaxonomyPanel.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { formatDate, getCategories, getCategoryPath, getPageItems, getPlainTextContent, getPostPath, getRandomItem, getTotalPages, getTotalWordCount, isPostEdited, sortPosts } from '@/lib/posts';
+import { site } from '@/lib/site';
+import { getPosts } from '@/lib/runtime-content';
+import { buildWebsiteJsonLd } from '@/lib/structured-data';
+
+const posts = sortPosts(await getPosts());
+const noticeSourcePosts = site.noticeCategory
+  ? posts.filter((post) => post.data.category.trim() === site.noticeCategory)
+  : posts;
+const noticePost = getRandomItem(noticeSourcePosts);
+const noticeText = noticePost ? getPlainTextContent(noticePost) : '';
+const noticeItems = noticeSourcePosts
+  .map((post) => ({
+    text: getPlainTextContent(post),
+    title: post.data.title,
+    href: getPostPath(post.data.abbrlink),
+  }))
+  .filter((item) => item.text);
+const noticeJson = JSON.stringify(noticeItems).replace(/</g, '\\u003c');
+const pagePosts = getPageItems(posts, 1, site.postsPerPage);
+const totalPages = getTotalPages(posts.length, site.postsPerPage);
+const categories = getCategories(posts);
+const totalWordCount = getTotalWordCount(posts);
+---
+
+<BaseLayout title={site.title} description={site.description} schemas={[buildWebsiteJsonLd()]}>
+  <section class="home-hero">
+    <div>
+      <p class="eyebrow">BmQy Notes</p>
+      <h1>{site.title}</h1>
+      <p>{site.description}</p>
+    </div>
+    <div class="hero-panel" aria-label="站点统计">
+      <strong>{posts.length}</strong>
+      <span>篇文章</span>
+      <strong>{categories.length}</strong>
+      <span>个分类</span>
+      <strong>{totalWordCount.toLocaleString('zh-CN')}</strong>
+      <span>总字数</span>
+    </div>
+  </section>
+
+  <section class="notice-strip" aria-label="站点说明">
+    <p data-notice-content>{noticeText || '配置 NOTICE_CATEGORY 后，这里会随机展示该分类中的一篇文章内容。'}</p>
+    {noticePost && noticeText && <a data-notice-link href={getPostPath(noticePost.data.abbrlink)}>出自《{noticePost.data.title}》</a>}
+  </section>
+  <script id="notice-posts" type="application/json" is:inline set:html={noticeJson}></script>
+  <script>
+    const noticeSource = document.getElementById('notice-posts');
+    const noticeContent = document.querySelector('[data-notice-content]');
+    const noticeLink = document.querySelector('[data-notice-link]');
+
+    if (noticeSource && noticeContent && noticeLink) {
+      try {
+        const noticeItems = JSON.parse(noticeSource.textContent || '[]');
+        const randomItem = Array.isArray(noticeItems)
+          ? noticeItems[Math.floor(Math.random() * noticeItems.length)]
+          : undefined;
+
+        if (randomItem && typeof randomItem.text === 'string' && randomItem.text.trim()) {
+          noticeContent.textContent = randomItem.text;
+          noticeLink.textContent = `出自《${randomItem.title}》`;
+          noticeLink.setAttribute('href', randomItem.href);
+        }
+      } catch {
+      }
+    }
+  </script>
+
+  <section class="content-grid">
+    <div class="post-list">
+      {pagePosts.length > 0 ? (
+        pagePosts.map((post) => (
+          <article class:list={['post-row', { 'has-cover': post.data.cover }]}>
+            <div class="post-title-row">
+              <h2><a href={getPostPath(post.data.abbrlink)}>{post.data.title}</a></h2>
+              <PostStats post={post} />
+            </div>
+            <div class:list={['post-summary-row', { 'has-cover': post.data.cover }]}> 
+              {post.data.cover && (
+                <a class="post-thumbnail" href={getPostPath(post.data.abbrlink)} aria-label={post.data.title}>
+                  <img src={post.data.cover} alt="" loading="lazy" />
+                </a>
+              )}
+              <p>{post.data.summary || post.data.seoDescription}</p>
+            </div>
+            <div class="meta">
+              <span class="date-with-edit">
+                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                {isPostEdited(post) && <span class="edited-label">(已编辑)</span>}
+              </span>
+              <a href={getCategoryPath(post.data.category)}>{post.data.category}</a>
+            </div>
+          </article>
+        ))
+      ) : (
+        <section class="empty-state">
+          <h2>还没有文章</h2>
+          <p>发布文章后，这里会展示最新内容。</p>
+        </section>
+      )}
+      <Pagination currentPage={1} totalPages={totalPages} firstPagePath="/" pagePathPrefix="/page/" />
+    </div>
+
+    <TaxonomyPanel posts={posts} />
+  </section>
+</BaseLayout>

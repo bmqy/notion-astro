@@ -1,0 +1,10 @@
+---
+type Props = {
+  schemas: Record<string, unknown>[];
+};
+
+const { schemas } = Astro.props;
+const payload = JSON.stringify(schemas).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" is:inline set:html={payload}></script>

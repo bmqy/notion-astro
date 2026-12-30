@@ -1,0 +1,16 @@
+---
+type Props = {
+  measurementId: string;
+};
+
+const { measurementId } = Astro.props;
+const inlineScript = `
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', ${JSON.stringify(measurementId)});
+`;
+---
+
+<script async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
+<script is:inline set:html={inlineScript}></script>

@@ -1,0 +1,54 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCategories, getTags, getTotalWordCount } from '@/lib/posts';
+import { getPosts } from '@/lib/runtime-content';
+import { site } from '@/lib/site';
+import { buildProfilePageJsonLd } from '@/lib/structured-data';
+
+const posts = await getPosts();
+const categories = getCategories(posts);
+const tags = getTags(posts);
+const totalWordCount = getTotalWordCount(posts);
+---
+
+<BaseLayout title="关于" description={`关于 ${site.title}`} schemas={[buildProfilePageJsonLd()]}>
+  <section class="listing-header">
+    <p class="eyebrow">About</p>
+    <h1>关于 {site.title}</h1>
+  </section>
+
+  <section class="about-grid">
+    <article class="info-panel profile-panel">
+      <div class="avatar large" aria-hidden="true">
+        <img class="avatar-image" src={site.logo || site.favicon} alt="" />
+      </div>
+      <div>
+        <h2>{site.authorName}</h2>
+        <p>{site.authorBio}</p>
+        <p>这里主要记录工具开发、Web 技术、服务器运维、AI 工作流，以及那些值得留下来的折腾过程。</p>
+      </div>
+    </article>
+
+    <section class="info-panel">
+      <h2>站点概览</h2>
+      <dl class="site-facts wide">
+        <div><dt>文章</dt><dd>{posts.length} 篇</dd></div>
+        <div><dt>分类</dt><dd>{categories.length} 个</dd></div>
+        <div><dt>标签</dt><dd>{tags.length} 个</dd></div>
+        <div><dt>总字数</dt><dd>{totalWordCount.toLocaleString('zh-CN')} 字</dd></div>
+        <div><dt>运行</dt><dd>{site.runningDays} 天</dd></div>
+        <div><dt>内容源</dt><dd>Notion</dd></div>
+      </dl>
+    </section>
+
+    <section class="info-panel">
+      <h2>内容方向</h2>
+      <ul class="feature-list">
+        <li>工具开发和插件实践</li>
+        <li>Astro、Cloudflare、Notion 等 Web 工作流</li>
+        <li>服务器、数据库和部署过程中的踩坑记录</li>
+        <li>AI 辅助开发与自动化实验</li>
+      </ul>
+    </section>
+  </section>
+</BaseLayout>

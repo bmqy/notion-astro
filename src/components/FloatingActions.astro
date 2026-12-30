@@ -1,0 +1,98 @@
+---
+import { site } from '@/lib/site';
+
+type IconName = 'qq' | 'mail' | 'github' | 'telegram' | 'rocket';
+
+type Contact = {
+  label: string;
+  href: string;
+  color: string;
+  icon: IconName;
+  iconfont?: string;
+};
+
+const contacts = [
+  site.contact.qq && {
+    label: '联系QQ',
+    href: `tencent://message/?uin=${encodeURIComponent(site.contact.qq)}`,
+    color: '#0099ff',
+    icon: 'qq',
+    iconfont: 'icon-qq',
+  },
+  site.contact.email && {
+    label: '联系Email',
+    href: `mailto:${site.contact.email}`,
+    color: '#d44638',
+    icon: 'mail',
+  },
+  site.contact.github && {
+    label: '联系GitHub',
+    href: site.contact.github,
+    color: '#1f2328',
+    icon: 'github',
+  },
+  site.contact.telegram && {
+    label: '联系Telegram',
+    href: site.contact.telegram,
+    color: '#2481cc',
+    icon: 'telegram',
+  },
+  ].filter((contact): contact is Contact => Boolean(contact));
+
+const iconPaths: Record<IconName, string[]> = {
+  qq: [
+    'M8.3 18.3c-1.2.4-2.2 1-2.9 1.8-.4.4-.1 1 .5.9 1.1-.2 2.2-.6 3.1-1.2',
+    'M15 19.8c.9.6 2 1 3.1 1.2.6.1.9-.5.5-.9-.7-.8-1.7-1.4-2.9-1.8',
+    'M7.2 13.5c-.8.8-1.3 1.8-1.3 2.9 0 2.4 2.7 4.3 6.1 4.3s6.1-1.9 6.1-4.3c0-1.1-.5-2.1-1.3-2.9',
+    'M8 10.5c-.7 1.1-1.1 2.4-1.1 3.9 0 3 2.3 5.3 5.1 5.3s5.1-2.3 5.1-5.3c0-1.5-.4-2.8-1.1-3.9',
+    'M8 10.5c-.1-.5-.2-1-.2-1.5 0-3.1 1.9-5.7 4.2-5.7s4.2 2.6 4.2 5.7c0 .5-.1 1-.2 1.5',
+    'M9.2 9.5c.8.5 1.8.8 2.8.8s2-.3 2.8-.8',
+  ],
+  mail: ['M4 8.5 12 14l8-5.5', 'M5.5 6h13A1.5 1.5 0 0 1 20 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5v-9A1.5 1.5 0 0 1 5.5 6Z'],
+  github: [
+    'M9 19c-4 1.3-4-2-5.5-2.5',
+    'M15 22v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.4 1.3a11.8 11.8 0 0 0-6.2 0C6.7 2.8 5.6 3.1 5.6 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22',
+  ],
+  telegram: ['M21 4 3.8 10.8c-.9.4-.9 1.6.1 1.9l4.3 1.3 1.6 5c.3.9 1.4 1.1 2 .3l2.4-2.8 4.4 3.2c.8.6 1.9.1 2-1L22.6 5c.1-.8-.8-1.4-1.6-1Z', 'm8.2 14 10-6.3-7.8 8.6'],
+  rocket: ['M12 3c2.2 1.6 3.6 4 3.6 6.8 0 3.5-2 6.6-3.6 8.2-1.6-1.6-3.6-4.7-3.6-8.2C8.4 7 9.8 4.6 12 3Z', 'M9 15.5 6.8 17c-.7.5-.9 1.4-.6 2.2l.4 1 2.9-2.1', 'm15 15.5 2.2 1.5c.7.5.9 1.4.6 2.2l-.4 1-2.9-2.1', 'M12 8.5h.01'],
+};
+---
+
+<aside class="floating-actions" aria-label="快捷操作">
+  {contacts.length > 0 && (
+    <div class="floating-actions-group">
+      {contacts.map((contact) => (
+        <a
+          class="floating-action"
+          href={contact.href}
+          aria-label={contact.label}
+          title={contact.label}
+          style={`--action-color: ${contact.color}`}
+          target={contact.href.startsWith('http') ? '_blank' : undefined}
+          rel={contact.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+        >
+          {contact.iconfont ? (
+            <i class:list={['iconfont', contact.iconfont]} aria-hidden="true"></i>
+          ) : (
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {iconPaths[contact.icon as IconName].map((path) => <path d={path} />)}
+            </svg>
+          )}
+        </a>
+      ))}
+    </div>
+  )}
+  <button class="floating-action" type="button" aria-label="返回顶部" title="返回顶部" data-back-to-top>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      {iconPaths.rocket.map((path) => <path d={path} />)}
+    </svg>
+  </button>
+</aside>
+
+<script>
+  const backToTop = document.querySelector('[data-back-to-top]');
+
+  backToTop?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>

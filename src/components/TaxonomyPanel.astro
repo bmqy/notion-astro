@@ -1,0 +1,60 @@
+---
+import { getCategories, getCategoryPath, getPopularTags, getTagPath, getTags, getTotalWordCount, type BlogPost } from '@/lib/posts';
+import { site } from '@/lib/site';
+
+type Props = {
+  posts: BlogPost[];
+};
+
+const { posts } = Astro.props;
+const categories = getCategories(posts);
+const tags = getTags(posts);
+const popularTags = getPopularTags(posts);
+const totalWordCount = getTotalWordCount(posts);
+---
+
+<aside class="taxonomy-panel" aria-label="站点信息">
+  <section class="author-card">
+    <div class="avatar" aria-hidden="true">
+      <img class="avatar-image" src={site.logo || site.favicon} alt="" />
+    </div>
+    <h2>{site.authorName}</h2>
+    <p>{site.authorBio}</p>
+    <dl class="site-stats">
+      <div><dt>文章</dt><dd>{posts.length}</dd></div>
+      <div><dt>分类</dt><dd>{categories.length}</dd></div>
+      <div><dt>标签</dt><dd>{tags.length}</dd></div>
+    </dl>
+  </section>
+  <section>
+    <h2>站点运行</h2>
+    <dl class="site-facts">
+      <div><dt>运行</dt><dd>{site.runningDays} 天</dd></div>
+      <div><dt>总字数</dt><dd>{totalWordCount.toLocaleString('zh-CN')} 字</dd></div>
+    </dl>
+  </section>
+  {categories.length > 0 && (
+    <section>
+      <h2>分类</h2>
+      <div class="chips">
+        {categories.map((category) => <a href={getCategoryPath(category)}>{category}</a>)}
+      </div>
+    </section>
+  )}
+  {tags.length > 0 && (
+    <section>
+      <div class="section-heading">
+        <h2>热门标签</h2>
+        <a href="/tag/">更多</a>
+      </div>
+      <div class="tag-cloud">
+        {popularTags.map(({ tag, count }) => (
+          <a href={getTagPath(tag)}>
+            <span>{tag}</span>
+            <small>{count}</small>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</aside>

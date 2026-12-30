@@ -1,0 +1,701 @@
+---
+type CurrentPostContext = {
+  abbrlink: string;
+  title: string;
+  category?: string;
+};
+
+type Props = {
+  agentName: string;
+  configured: boolean;
+  currentPost?: CurrentPostContext;
+};
+
+const { agentName, configured, currentPost } = Astro.props;
+
+const suggestions = currentPost
+  ? [
+      '帮我总结一下当前这篇文章的核心要点',
+      '这篇文章里有哪些关键步骤或注意事项？',
+      '站内还有和这个主题相关的文章吗？',
+      '最近更新了哪些文章？',
+    ]
+  : [
+      '最近更新了哪些文章？',
+      '站内有哪些关于效率工具或折腾教程的文章？',
+      '介绍一下这个博客和主要分类',
+      '帮我找几篇和 Astro 或 Cloudflare 相关的文章',
+    ];
+---
+
+<div
+  class="agent-dialog"
+  data-agent-dialog
+  data-agent-configured={String(configured)}
+  data-current-post-abbrlink={currentPost?.abbrlink || ''}
+  data-current-post-title={currentPost?.title || ''}
+  aria-hidden="true"
+>
+  <button class="agent-dialog-backdrop" type="button" aria-label="关闭 AI 助手" data-agent-backdrop></button>
+  <section class="agent-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="agent-dialog-title">
+    <header class="agent-dialog-header">
+      <div class="agent-dialog-title-group">
+        <div class="agent-dialog-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>
+            <path d="M19 3l.8 2.2L22 6l-2.2.8L19 9l-.8-2.2L16 6l2.2-.8L19 3z"></path>
+          </svg>
+        </div>
+        <div class="agent-dialog-heading">
+          <h2 id="agent-dialog-title">{agentName}</h2>
+          <p>站内文章检索 · 问答 · 总结</p>
+        </div>
+      </div>
+      <div class="agent-dialog-actions">
+        <button class="agent-action-btn" type="button" data-agent-reset hidden>新对话</button>
+        <button class="agent-dialog-close" type="button" aria-label="关闭 AI 助手" title="关闭 AI 助手" data-agent-close>
+          <kbd>Esc</kbd>
+        </button>
+      </div>
+    </header>
+
+    <div class="agent-dialog-body" data-agent-body>
+      <div class="agent-welcome" data-agent-welcome>
+        <p class="agent-welcome-lead">
+          你好！我是博客站内 AI 助手，可以直接帮你在站内找文章、回答技术细节，或总结正在阅读的内容。
+        </p>
+        {!configured && (
+          <p class="agent-config-notice">
+            当前尚未配置中转站环境变量（<code>AI_BASE_URL</code> / <code>AI_API_KEY</code>），配置并重新部署后即可开始对话。
+          </p>
+        )}
+        <div class="agent-suggestions" aria-label="推荐提问">
+          {suggestions.map((prompt) => (
+            <button class="agent-suggestion-chip" type="button" data-agent-suggestion={prompt}>
+              {prompt}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="agent-messages" data-agent-messages aria-live="polite"></div>
+    </div>
+
+    <div class="agent-dialog-composer">
+      {currentPost && (
+        <label class="agent-context-toggle">
+          <input type="checkbox" checked data-agent-use-context />
+          <span>关联当前文章：《{currentPost.title}》</span>
+        </label>
+      )}
+      <form class="agent-input-form" data-agent-form>
+        <label class="sr-only" for="agent-chat-input">向 AI 助手提问</label>
+        <textarea
+          id="agent-chat-input"
+          class="agent-input"
+          rows="1"
+          placeholder="输入问题或关键词，例如“总结这篇文章”或“找一下 Astro 相关文章”…"
+          maxlength="2000"
+          data-agent-input
+        ></textarea>
+        <button class="agent-send-btn" type="submit" aria-label="发送消息" data-agent-submit>
+          <span data-agent-submit-label>发送</span>
+        </button>
+      </form>
+      <footer class="agent-dialog-footer" aria-hidden="true">
+        <span><kbd>Enter</kbd>发送</span>
+        <span><kbd>Shift</kbd><kbd>Enter</kbd>换行</span>
+        <span><kbd>Esc</kbd>关闭</span>
+      </footer>
+    </div>
+  </section>
+</div>
+
+<script>
+  type HistoryItem = {
+    role: 'user' | 'assistant';
+    content: string;
+  };
+
+  type SourceItem = {
+    title: string;
+    url: string;
+    abbrlink: string;
+    category: string;
+    date: string;
+  };
+
+  type StreamEventPayload =
+    | { type: 'status'; text: string }
+    | { type: 'model'; model: string }
+    | { type: 'sources'; items: SourceItem[] }
+    | { type: 'reset_text' }
+    | { type: 'delta'; content: string }
+    | { type: 'done' }
+    | { type: 'error'; message: string };
+
+  const dialog = document.querySelector<HTMLElement>('[data-agent-dialog]');
+  const backdrop = document.querySelector<HTMLButtonElement>('[data-agent-backdrop]');
+  const closeButton = document.querySelector<HTMLButtonElement>('[data-agent-close]');
+  const resetButton = document.querySelector<HTMLButtonElement>('[data-agent-reset]');
+  const openButtons = document.querySelectorAll<HTMLButtonElement>('[data-agent-open]');
+  const bodyEl = document.querySelector<HTMLElement>('[data-agent-body]');
+  const welcomeEl = document.querySelector<HTMLElement>('[data-agent-welcome]');
+  const messagesEl = document.querySelector<HTMLElement>('[data-agent-messages]');
+  const form = document.querySelector<HTMLFormElement>('[data-agent-form]');
+  const input = document.querySelector<HTMLTextAreaElement>('[data-agent-input]');
+  const submitButton = document.querySelector<HTMLButtonElement>('[data-agent-submit]');
+  const submitLabel = document.querySelector<HTMLElement>('[data-agent-submit-label]');
+  const useContextCheckbox = document.querySelector<HTMLInputElement>('[data-agent-use-context]');
+  const suggestionButtons = document.querySelectorAll<HTMLButtonElement>('[data-agent-suggestion]');
+
+  const currentPostAbbrlink = dialog?.dataset.currentPostAbbrlink || '';
+
+  let history: HistoryItem[] = [];
+  let isStreaming = false;
+  let activeAbortController: AbortController | null = null;
+  let lastFocusedElement: HTMLElement | null = null;
+
+  function isSafeHref(href: string) {
+    const trimmed = href.trim();
+    if (!trimmed) return false;
+    if (trimmed.startsWith('/')) return true;
+    try {
+      const parsed = new URL(trimmed);
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    } catch {
+      return false;
+    }
+  }
+
+  function appendInlineMarkdown(container: HTMLElement, text: string) {
+    const tokenPattern = /(`[^`]+`|\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g;
+    let lastIndex = 0;
+    let match: RegExpExecArray | null;
+
+    while ((match = tokenPattern.exec(text)) !== null) {
+      if (match.index > lastIndex) {
+        container.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+      }
+
+      const token = match[0];
+      if (token.startsWith('`') && token.endsWith('`')) {
+        const code = document.createElement('code');
+        code.textContent = token.slice(1, -1);
+        container.appendChild(code);
+      } else if (token.startsWith('**') && token.endsWith('**')) {
+        const strong = document.createElement('strong');
+        strong.textContent = token.slice(2, -2);
+        container.appendChild(strong);
+      } else if (token.startsWith('[')) {
+        const linkMatch = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(token);
+        if (linkMatch && isSafeHref(linkMatch[2])) {
+          const anchor = document.createElement('a');
+          anchor.href = linkMatch[2].trim();
+          anchor.textContent = linkMatch[1];
+          if (!anchor.getAttribute('href')?.startsWith('/')) {
+            anchor.target = '_blank';
+            anchor.rel = 'noopener noreferrer';
+          }
+          container.appendChild(anchor);
+        } else {
+          container.appendChild(document.createTextNode(token));
+        }
+      }
+
+      lastIndex = tokenPattern.lastIndex;
+    }
+
+    if (lastIndex < text.length) {
+      container.appendChild(document.createTextNode(text.slice(lastIndex)));
+    }
+  }
+
+  function renderMarkdown(container: HTMLElement, rawText: string) {
+    container.replaceChildren();
+    const text = rawText.replace(/\r\n/g, '\n');
+    if (!text.trim()) return;
+
+    const blocks = text.split(/```/);
+
+    blocks.forEach((segment, blockIndex) => {
+      if (blockIndex % 2 === 1) {
+        const lines = segment.split('\n');
+        const firstLine = (lines[0] || '').trim();
+        const codeBody = /^[a-z0-9_+-]{1,24}$/i.test(firstLine) ? lines.slice(1).join('\n') : segment;
+        const pre = document.createElement('pre');
+        const code = document.createElement('code');
+        code.textContent = codeBody.replace(/^\n+|\n+$/g, '');
+        pre.appendChild(code);
+        container.appendChild(pre);
+        return;
+      }
+
+      const lines = segment.split('\n');
+      let listEl: HTMLUListElement | HTMLOListElement | null = null;
+      let listType: 'ul' | 'ol' | null = null;
+      let paragraphLines: string[] = [];
+
+      const flushParagraph = () => {
+        if (paragraphLines.length === 0) return;
+        const p = document.createElement('p');
+        paragraphLines.forEach((line, idx) => {
+          if (idx > 0) p.appendChild(document.createElement('br'));
+          appendInlineMarkdown(p, line);
+        });
+        container.appendChild(p);
+        paragraphLines = [];
+      };
+
+      const flushList = () => {
+        if (listEl) {
+          container.appendChild(listEl);
+          listEl = null;
+          listType = null;
+        }
+      };
+
+      for (const rawLine of lines) {
+        const trimmed = rawLine.trim();
+
+        if (!trimmed) {
+          flushParagraph();
+          flushList();
+          continue;
+        }
+
+        const headingMatch = /^(#{1,4})\s+(.+)$/.exec(trimmed);
+        if (headingMatch) {
+          flushParagraph();
+          flushList();
+          const heading = document.createElement('h4');
+          heading.className = 'agent-md-heading';
+          appendInlineMarkdown(heading, headingMatch[2]);
+          container.appendChild(heading);
+          continue;
+        }
+
+        const ulMatch = /^[-*•]\s+(.+)$/.exec(trimmed);
+        if (ulMatch) {
+          flushParagraph();
+          if (listType !== 'ul') {
+            flushList();
+            listEl = document.createElement('ul');
+            listType = 'ul';
+          }
+          const li = document.createElement('li');
+          appendInlineMarkdown(li, ulMatch[1]);
+          listEl?.appendChild(li);
+          continue;
+        }
+
+        const olMatch = /^\d+[.)、]\s+(.+)$/.exec(trimmed);
+        if (olMatch) {
+          flushParagraph();
+          if (listType !== 'ol') {
+            flushList();
+            listEl = document.createElement('ol');
+            listType = 'ol';
+          }
+          const li = document.createElement('li');
+          appendInlineMarkdown(li, olMatch[1]);
+          listEl?.appendChild(li);
+          continue;
+        }
+
+        flushList();
+        paragraphLines.push(rawLine);
+      }
+
+      flushParagraph();
+      flushList();
+    });
+  }
+
+  function resizeInput() {
+    if (!input) return;
+    input.style.height = 'auto';
+    input.style.height = `${Math.min(input.scrollHeight, 132)}px`;
+  }
+
+  function scrollToBottom() {
+    if (!bodyEl) return;
+    bodyEl.scrollTop = bodyEl.scrollHeight;
+  }
+
+  function setStreamingState(streaming: boolean) {
+    isStreaming = streaming;
+    if (submitButton && submitLabel) {
+      submitButton.dataset.streaming = String(streaming);
+      submitButton.setAttribute('aria-label', streaming ? '停止生成' : '发送消息');
+      submitLabel.textContent = streaming ? '停止' : '发送';
+    }
+  }
+
+  function updateWelcomeVisibility() {
+    const hasMessages = history.length > 0 || (messagesEl?.childElementCount || 0) > 0;
+    if (welcomeEl) welcomeEl.hidden = hasMessages;
+    if (resetButton) resetButton.hidden = !hasMessages;
+  }
+
+  function createUserMessageEl(content: string) {
+    const article = document.createElement('article');
+    article.className = 'agent-message agent-message-user';
+
+    const bubble = document.createElement('div');
+    bubble.className = 'agent-bubble';
+    bubble.textContent = content;
+
+    article.appendChild(bubble);
+    return article;
+  }
+
+  function createAssistantMessageRefs() {
+    const article = document.createElement('article');
+    article.className = 'agent-message agent-message-assistant';
+
+    const bubble = document.createElement('div');
+    bubble.className = 'agent-bubble';
+
+    const statusRow = document.createElement('div');
+    statusRow.className = 'agent-status';
+    const dot = document.createElement('span');
+    dot.className = 'agent-status-dot';
+    const statusText = document.createElement('span');
+    statusText.textContent = '正在思考…';
+    statusRow.appendChild(dot);
+    statusRow.appendChild(statusText);
+
+    const contentEl = document.createElement('div');
+    contentEl.className = 'agent-markdown';
+
+    const sourcesEl = document.createElement('div');
+    sourcesEl.className = 'agent-sources';
+    sourcesEl.hidden = true;
+
+    const metaRow = document.createElement('div');
+    metaRow.className = 'agent-message-meta';
+    metaRow.hidden = true;
+
+    const retryRow = document.createElement('div');
+    retryRow.className = 'agent-error-actions';
+    retryRow.hidden = true;
+
+    bubble.appendChild(statusRow);
+    bubble.appendChild(contentEl);
+    bubble.appendChild(retryRow);
+    bubble.appendChild(sourcesEl);
+    bubble.appendChild(metaRow);
+    article.appendChild(bubble);
+
+    return { article, statusRow, statusText, contentEl, retryRow, sourcesEl, metaRow };
+  }
+
+  function showRetryAction(
+    assistantRefs: ReturnType<typeof createAssistantMessageRefs>,
+    questionText: string,
+  ) {
+    assistantRefs.retryRow.replaceChildren();
+    const retryButton = document.createElement('button');
+    retryButton.type = 'button';
+    retryButton.className = 'agent-retry-btn';
+
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('viewBox', '0 0 24 24');
+    icon.setAttribute('aria-hidden', 'true');
+    const path1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path1.setAttribute('d', 'M20 11a8 8 0 1 0 2 5.3');
+    const path2 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path2.setAttribute('d', 'M20 4v7h-7');
+    icon.appendChild(path1);
+    icon.appendChild(path2);
+
+    const text = document.createElement('span');
+    text.textContent = '重试';
+
+    retryButton.appendChild(icon);
+    retryButton.appendChild(text);
+    retryButton.addEventListener('click', () => {
+      if (isStreaming) return;
+      assistantRefs.article.remove();
+      void sendQuestion(questionText, { isRetry: true });
+    });
+
+    assistantRefs.retryRow.appendChild(retryButton);
+    assistantRefs.retryRow.hidden = false;
+  }
+
+  function renderSources(container: HTMLElement, items: SourceItem[]) {
+    container.replaceChildren();
+    if (!items.length) {
+      container.hidden = true;
+      return;
+    }
+
+    const label = document.createElement('div');
+    label.className = 'agent-sources-label';
+    label.textContent = '相关文章';
+    container.appendChild(label);
+
+    const grid = document.createElement('div');
+    grid.className = 'agent-sources-list';
+
+    items.forEach((item) => {
+      const link = document.createElement('a');
+      link.className = 'agent-source-card';
+      link.href = item.url;
+
+      const title = document.createElement('strong');
+      title.textContent = item.title;
+
+      const meta = document.createElement('span');
+      meta.textContent = [item.category, item.date].filter(Boolean).join(' · ');
+
+      link.appendChild(title);
+      link.appendChild(meta);
+      grid.appendChild(link);
+    });
+
+    container.appendChild(grid);
+    container.hidden = false;
+  }
+
+  function stopStreaming() {
+    activeAbortController?.abort();
+    activeAbortController = null;
+    setStreamingState(false);
+  }
+
+  function resetConversation() {
+    stopStreaming();
+    history = [];
+    messagesEl?.replaceChildren();
+    updateWelcomeVisibility();
+    input?.focus();
+  }
+
+  async function sendQuestion(questionText: string, options?: { isRetry?: boolean }) {
+    const trimmed = questionText.trim();
+    if (!trimmed || !messagesEl) return;
+
+    if (isStreaming) {
+      stopStreaming();
+      return;
+    }
+
+    // 隐藏历史旧报错消息上的重试按钮，保持界面聚焦当前轮次
+    messagesEl.querySelectorAll<HTMLElement>('.agent-error-actions').forEach((el) => {
+      el.hidden = true;
+    });
+
+    history.push({ role: 'user', content: trimmed });
+    if (!options?.isRetry) {
+      messagesEl.appendChild(createUserMessageEl(trimmed));
+    }
+    updateWelcomeVisibility();
+
+    const assistantRefs = createAssistantMessageRefs();
+    messagesEl.appendChild(assistantRefs.article);
+    scrollToBottom();
+
+    if (!options?.isRetry && input) {
+      input.value = '';
+      resizeInput();
+    }
+
+    const controller = new AbortController();
+    activeAbortController = controller;
+    setStreamingState(true);
+
+    let assistantText = '';
+    let receivedError = false;
+    let shouldRollbackUserHistory = false;
+
+    try {
+      const response = await fetch('/api/agent', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'text/event-stream',
+        },
+        body: JSON.stringify({
+          messages: history.slice(-12),
+          currentPostAbbrlink: useContextCheckbox?.checked ? currentPostAbbrlink : '',
+        }),
+        signal: controller.signal,
+      });
+
+      if (!response.ok) {
+        let errorMessage = `请求失败 (${response.status})`;
+        try {
+          const errorJson = (await response.json()) as { error?: string };
+          if (errorJson.error) errorMessage = errorJson.error;
+        } catch {
+          // 忽略非 JSON 错误
+        }
+        throw new Error(errorMessage);
+      }
+
+      if (!response.body) {
+        throw new Error('服务未返回对话流');
+      }
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+
+      const handleEvent = (rawLine: string) => {
+        const line = rawLine.trim();
+        if (!line.startsWith('data:')) return;
+        const payloadText = line.slice(5).trim();
+        if (!payloadText) return;
+
+        let event: StreamEventPayload;
+        try {
+          event = JSON.parse(payloadText) as StreamEventPayload;
+        } catch {
+          return;
+        }
+
+        if (event.type === 'status') {
+          assistantRefs.statusRow.hidden = false;
+          assistantRefs.statusText.textContent = event.text;
+          scrollToBottom();
+        } else if (event.type === 'model') {
+          assistantRefs.metaRow.textContent = `模型：${event.model}`;
+          assistantRefs.metaRow.hidden = false;
+        } else if (event.type === 'sources') {
+          renderSources(assistantRefs.sourcesEl, event.items);
+          scrollToBottom();
+        } else if (event.type === 'reset_text') {
+          assistantText = '';
+          assistantRefs.contentEl.replaceChildren();
+        } else if (event.type === 'delta') {
+          assistantRefs.statusRow.hidden = true;
+          assistantText += event.content;
+          renderMarkdown(assistantRefs.contentEl, assistantText);
+          scrollToBottom();
+        } else if (event.type === 'error') {
+          receivedError = true;
+          shouldRollbackUserHistory = true;
+          assistantRefs.statusRow.hidden = true;
+          assistantRefs.article.classList.add('is-error');
+          assistantRefs.contentEl.textContent = event.message;
+          showRetryAction(assistantRefs, trimmed);
+          scrollToBottom();
+        } else if (event.type === 'done') {
+          assistantRefs.statusRow.hidden = true;
+        }
+      };
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split(/\r?\n/);
+        buffer = lines.pop() ?? '';
+        lines.forEach(handleEvent);
+      }
+
+      buffer += decoder.decode();
+      if (buffer.trim()) {
+        buffer.split(/\r?\n/).forEach(handleEvent);
+      }
+
+      assistantRefs.statusRow.hidden = true;
+      if (assistantText.trim() && !receivedError) {
+        history.push({ role: 'assistant', content: assistantText });
+      } else if (!receivedError) {
+        shouldRollbackUserHistory = true;
+        assistantRefs.article.classList.add('is-error');
+        assistantRefs.contentEl.textContent = '这次没有收到有效回复，你可以点击重试或换个说法再试一次。';
+        showRetryAction(assistantRefs, trimmed);
+      }
+    } catch (error) {
+      assistantRefs.statusRow.hidden = true;
+      if (controller.signal.aborted) {
+        if (assistantText.trim()) {
+          history.push({ role: 'assistant', content: assistantText });
+        } else {
+          shouldRollbackUserHistory = true;
+          assistantRefs.contentEl.textContent = '已停止生成。';
+          showRetryAction(assistantRefs, trimmed);
+        }
+      } else {
+        shouldRollbackUserHistory = true;
+        assistantRefs.article.classList.add('is-error');
+        assistantRefs.contentEl.textContent =
+          error instanceof Error ? error.message : '对话服务暂时不可用，请稍后再试。';
+        showRetryAction(assistantRefs, trimmed);
+      }
+    } finally {
+      if (shouldRollbackUserHistory && history[history.length - 1]?.role === 'user') {
+        history.pop();
+      }
+      if (activeAbortController === controller) {
+        activeAbortController = null;
+      }
+      setStreamingState(false);
+      scrollToBottom();
+    }
+  }
+
+  function openDialog() {
+    if (!dialog || !input) return;
+    lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    dialog.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('agent-dialog-open');
+    requestAnimationFrame(() => input.focus());
+  }
+
+  function closeDialog() {
+    if (!dialog) return;
+    dialog.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('agent-dialog-open');
+    lastFocusedElement?.focus();
+  }
+
+  openButtons.forEach((button) => button.addEventListener('click', openDialog));
+  closeButton?.addEventListener('click', closeDialog);
+  backdrop?.addEventListener('click', closeDialog);
+  resetButton?.addEventListener('click', resetConversation);
+
+  suggestionButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const prompt = button.dataset.agentSuggestion || '';
+      if (prompt) void sendQuestion(prompt);
+    });
+  });
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (isStreaming) {
+      stopStreaming();
+      return;
+    }
+    if (input) void sendQuestion(input.value);
+  });
+
+  input?.addEventListener('input', resizeInput);
+  input?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      if (!isStreaming && input.value.trim()) {
+        void sendQuestion(input.value);
+      }
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      if (dialog?.getAttribute('aria-hidden') === 'true') {
+        openDialog();
+      } else {
+        closeDialog();
+      }
+    } else if (event.key === 'Escape' && dialog?.getAttribute('aria-hidden') === 'false') {
+      closeDialog();
+    }
+  });
+</script>

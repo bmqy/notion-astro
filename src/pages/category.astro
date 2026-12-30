@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCategories, getCategoryPath } from '@/lib/posts';
+import { getPosts } from '@/lib/runtime-content';
+import { site } from '@/lib/site';
+
+const posts = await getPosts();
+const categories = getCategories(posts).map((category) => ({
+  category,
+  count: posts.filter((post) => post.data.category === category).length,
+}));
+---
+
+<BaseLayout title="分类" description={`${site.title} 的全部文章分类`}>
+  <section class="listing-header">
+    <p class="eyebrow">Categories</p>
+    <h1>分类</h1>
+  </section>
+
+  {categories.length > 0 ? (
+    <section class="tag-index" aria-label="全部分类">
+      {categories.map(({ category, count }) => (
+        <a href={getCategoryPath(category)}>
+          <span>{category}</span>
+          <small>{count} 篇</small>
+        </a>
+      ))}
+    </section>
+  ) : (
+    <section class="empty-state narrow">
+      <h2>还没有分类</h2>
+      <p>文章同步后，这里会展示所有分类。</p>
+    </section>
+  )}
+</BaseLayout>

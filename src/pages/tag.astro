@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getTagPath, getTags } from '@/lib/posts';
+import { getPosts } from '@/lib/runtime-content';
+import { site } from '@/lib/site';
+
+const posts = await getPosts();
+const tags = getTags(posts).map((tag) => ({
+  tag,
+  count: posts.filter((post) => post.data.tags.includes(tag)).length,
+}));
+---
+
+<BaseLayout title="标签" description={`${site.title} 的全部文章标签`}>
+  <section class="listing-header">
+    <p class="eyebrow">Tags</p>
+    <h1>标签</h1>
+  </section>
+
+  {tags.length > 0 ? (
+    <section class="tag-index" aria-label="全部标签">
+      {tags.map(({ tag, count }) => (
+        <a href={getTagPath(tag)}>
+          <span>{tag}</span>
+          <small>{count} 篇</small>
+        </a>
+      ))}
+    </section>
+  ) : (
+    <section class="empty-state narrow">
+      <h2>还没有标签</h2>
+      <p>文章同步后，这里会展示所有标签。</p>
+    </section>
+  )}
+</BaseLayout>

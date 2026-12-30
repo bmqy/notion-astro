@@ -1,0 +1,43 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site } from '@/lib/site';
+
+const friends = [
+  {
+    name: 'Astro',
+    url: 'https://astro.build/',
+    description: '负责静态生成、路由和前端体验。',
+  },
+  {
+    name: 'Notion',
+    url: 'https://www.notion.so/',
+    description: '负责内容管理和写作数据源。',
+  },
+  {
+    name: 'Elog',
+    url: 'https://github.com/LetTTGACO/elog',
+    description: '连接内容平台和静态站点的发布灵感来源。',
+  },
+];
+---
+
+<BaseLayout title="友链" description={`${site.title} 的友情链接`}>
+  <section class="listing-header">
+    <p class="eyebrow">Friends</p>
+    <h1>友链</h1>
+  </section>
+
+  <section class="friend-grid" aria-label="友情链接">
+    {friends.map((friend) => (
+      <a class="friend-card" href={friend.url} target="_blank" rel="noreferrer">
+        <strong>{friend.name}</strong>
+        <span>{friend.description}</span>
+      </a>
+    ))}
+  </section>
+
+  <section class="empty-state narrow link-note">
+    <h2>交换友链</h2>
+    <p>如果你也在认真写博客，可以按站点名、链接、简介的格式准备信息，后续直接加入这个页面。</p>
+  </section>
+</BaseLayout>
