@@ -8,8 +8,7 @@
     "dev:stop": "astro dev stop",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "check": "astro check",
-    "update:readme": "node scripts/update-readme.mjs"
+    "check": "astro check"
   },
   "dependencies": {
     "@astrojs/rss": "latest",
