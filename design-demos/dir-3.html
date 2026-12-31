@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北门清燕 · 燕衔春泥（主题方向三）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4efe4; --paper-2:#ede6d7; --paper-3:#e5dcc9;
+  --ink:#26201a; --ink-2:#574d42; --ink-3:#6f6658;
+  --line:#d5cab6; --line-2:#bdb098;
+  --zhu:#a63b2b; --zhu-soft:#c06a56;
+  --olive:#5e6c47;
+  --serif:'Noto Serif SC','Songti SC','SimSun',serif;
+  --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  --lat:'Newsreader',Georgia,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.9;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(38,32,26,.035) 1px,transparent 1px);background-size:4px 4px}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.page{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+
+/* running head */
+.running{display:flex;align-items:center;gap:24px;padding:22px 0 16px;border-bottom:1px solid var(--line);font-family:var(--sans)}
+.running .name{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.3em}
+.running .name img{width:26px;height:26px;border-radius:2px;filter:grayscale(1) contrast(1.1);opacity:.85}
+.running .folio{font-family:var(--lat);font-style:italic;font-size:15px;color:var(--ink-3)}
+.running nav{margin-left:auto;display:flex;gap:20px;font-size:13.5px;letter-spacing:.06em;color:var(--ink-2)}
+.running nav a:hover{color:var(--zhu)}
+.running .ai{font-size:12.5px;color:var(--ink-2);border:1px solid var(--line-2);padding:5px 11px;border-radius:20px}
+.running .ai:hover{border-color:var(--zhu);color:var(--zhu)}
+
+/* title page */
+.titlepage{padding:84px 0 72px;display:grid;grid-template-columns:1fr 240px;gap:40px;align-items:start}
+.titlepage .main{max-width:760px}
+.titlepage .kicker{font-family:var(--sans);font-size:12px;letter-spacing:.34em;color:var(--zhu);margin:0 0 26px}
+.titlepage h1{font-weight:900;font-size:clamp(52px,7vw,98px);line-height:1.16;letter-spacing:.04em}
+.titlepage .desc{font-size:19px;color:var(--ink-2);line-height:2;margin:0 0 36px;max-width:30em;text-indent:2em}
+.titlepage .entry{display:flex;flex-wrap:wrap;gap:8px 28px;font-family:var(--sans);font-size:13.5px;color:var(--ink-2)}
+.titlepage .entry a{padding-bottom:3px;border-bottom:1px solid var(--line-2)}
+.titlepage .entry a:hover{color:var(--zhu);border-color:var(--zhu)}
+.aside-title{font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:.16em;color:var(--ink);margin:0 0 14px;padding-top:12px;border-top:2px solid var(--ink)}
+.aside-title small{display:block;font-family:var(--sans);font-weight:400;font-size:12px;letter-spacing:.24em;color:var(--ink-3);margin-top:5px}
+.numlist{margin:0;padding:0;list-style:none}
+.numlist li{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.numlist b{font-family:var(--lat);font-size:24px;font-weight:500;line-height:1;min-width:3.2ch}
+.numlist span{font-size:12.5px;color:var(--ink-3);font-family:var(--sans)}
+.headline{display:flex;align-items:flex-end;gap:24px;margin-bottom:26px}
+.headline h1{margin:0}
+.seal{display:inline-grid;place-items:center;width:44px;height:44px;background:var(--zhu);color:var(--paper);font-weight:700;font-size:21px;letter-spacing:.05em;flex:none;margin-bottom:16px;transform:rotate(-2deg);box-shadow:1px 1px 0 rgba(166,59,43,.35)}
+
+/* epigraph */
+.epigraph{display:grid;grid-template-columns:180px 1fr;gap:36px;padding:34px 0 40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.epigraph .tag{font-family:var(--sans);font-size:12px;letter-spacing:.26em;color:var(--zhu);padding-top:6px}
+.epigraph blockquote{margin:0;font-size:20px;line-height:2;color:var(--ink);font-weight:500}
+.epigraph cite{display:block;margin-top:8px;font-family:var(--sans);font-style:normal;font-size:13px;color:var(--ink-3)}
+.epigraph cite a:hover{color:var(--zhu)}
+
+/* contents */
+.contents{padding:52px 0 8px;display:grid;grid-template-columns:230px 1fr;gap:40px}
+.contents .sidetitle{font-size:38px;font-weight:900;letter-spacing:.14em;line-height:1.3;margin:0}
+.contents .sidetitle small{display:block;font-family:var(--lat);font-style:italic;font-weight:400;font-size:16px;letter-spacing:.02em;color:var(--ink-3);margin-top:8px}
+.contents .side-note{font-family:var(--sans);font-size:13px;line-height:1.9;color:var(--ink-2);margin-top:28px}
+.contents .side-note b{display:block;font-family:var(--serif);font-weight:700;font-size:14px;letter-spacing:.14em;margin-bottom:8px}
+.contents .side-note a{display:inline-block;margin-top:10px;color:var(--zhu);border-bottom:1px solid var(--zhu-soft)}
+.sidetags{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.sidetags a{font-family:var(--sans);font-size:12.5px;color:var(--ink-2);border:1px solid var(--line-2);padding:3px 10px;border-radius:20px}
+.sidetags a:hover{border-color:var(--zhu);color:var(--zhu)}
+
+.toc{list-style:none;margin:0;padding:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc a{display:grid;grid-template-columns:58px 1fr 118px;gap:19px;padding:24px 4px 24px 0;align-items:start}
+.toc .no{font-family:var(--lat);font-size:29px;line-height:1.2;color:var(--ink-3);font-weight:400;padding-top:2px}
+.toc h3{margin:0 0 6px;font-size:22px;font-weight:700;line-height:1.45;letter-spacing:.02em}
+.toc p{margin:0;font-family:var(--sans);font-size:14px;line-height:1.8;color:var(--ink-2)}
+.toc .when{text-align:right;font-family:var(--lat);font-size:16px;color:var(--ink-3);line-height:1.4;padding-top:6px}
+.toc .when em{display:block;font-family:var(--sans);font-style:normal;font-size:12px;letter-spacing:.08em;margin-top:4px}
+.toc a:hover .no{color:var(--zhu)}
+.toc a:hover h3{color:var(--zhu)}
+.toc .lead{grid-template-columns:58px 196px 1fr 108px;padding:30px 4px 30px 0}
+.toc .lead .thumb{height:132px;overflow:hidden}
+.toc .lead .thumb img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.toc .lead h3{font-size:26px;line-height:1.4}
+.toc .lead p{font-size:14px}
+
+.more{display:flex;justify-content:space-between;align-items:center;padding:30px 0 10px;font-family:var(--sans);font-size:13px;color:var(--ink-3)}
+.more a{color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:3px}
+.more a:hover{color:var(--zhu);border-color:var(--zhu)}
+
+/* article */
+.article-head{padding:64px 0 44px;display:grid;grid-template-columns:1fr 230px;gap:40px;border-bottom:1px solid var(--line)}
+.article-head .crumb{font-family:var(--sans);font-size:12px;letter-spacing:.1em;color:var(--ink-3);margin-bottom:22px}
+.article-head .crumb a{color:var(--zhu)}
+.article-head h1{font-size:clamp(34px,4.2vw,58px);font-weight:900;line-height:1.32;letter-spacing:.02em;margin:0 0 22px}
+.article-head .lead{font-size:19px;color:var(--ink-2);line-height:1.95;margin:0;max-width:34em}
+.article-head .margin{font-family:var(--sans);font-size:13px;line-height:2;color:var(--ink-2);border-top:2px solid var(--ink);padding-top:12px}
+.article-head .margin b{display:block;font-weight:700;color:var(--ink);margin-bottom:4px}
+.article-head .margin .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.article-head .margin .tags a{font-size:12px;border:1px solid var(--line-2);padding:2px 9px;border-radius:20px}
+.article-head .margin .tags a:hover{border-color:var(--zhu);color:var(--zhu)}
+
+.article-grid{display:grid;grid-template-columns:1fr 230px;gap:40px;padding:18px 0 0}
+.article-body{max-width:760px}
+.article-body figure{margin:34px 0 40px;border:1px solid var(--line-2);background:var(--paper-2)}
+.article-body figure img{width:100%;aspect-ratio:16/8.6;object-fit:cover;object-position:center 42%}
+.article-body figcaption{padding:10px 14px;border-top:1px solid var(--line);font-family:var(--sans);font-size:12.5px;color:var(--ink-3)}
+
+.prose{font-size:18px;line-height:2.05;color:#2a231d;text-align:justify}
+.prose p{margin:0 0 1.2em;text-indent:2em}
+.prose p:first-of-type{text-indent:0}
+.prose h2{font-size:28px;font-weight:900;line-height:1.4;margin:1.9em 0 .7em;letter-spacing:.03em;display:flex;align-items:baseline;gap:12px;text-align:left}
+.prose h2 i{font-family:var(--serif);font-style:normal;font-weight:500;font-size:20px;color:var(--zhu);letter-spacing:.05em}
+.prose h3{font-size:20px;font-weight:700;margin:1.5em 0 .5em;text-align:left}
+.prose h3 b{display:inline-block;min-width:1.5em;font-family:var(--lat);font-weight:500;color:var(--zhu);margin-right:6px}
+.prose a{color:var(--zhu);border-bottom:1px solid var(--zhu-soft)}
+.prose code{font-family:var(--sans);font-size:.84em;background:var(--paper-2);border:1px solid var(--line);padding:1px 6px;border-radius:2px;color:#7a2f22}
+.prose ul,.prose ol{margin:0 0 1.3em;padding-left:1.6em;text-indent:0}
+.prose li{margin:.35em 0;line-height:1.95}
+.prose li::marker{color:var(--zhu);font-family:var(--lat)}
+.prose blockquote{margin:1.8em 0;padding:6px 0 6px 24px;border-left:2px solid var(--zhu);font-size:19px;color:var(--ink-2);font-weight:500}
+.marginnote{font-family:var(--sans);font-size:12.5px;line-height:1.9;color:var(--ink-3);border-left:1px solid var(--line-2);padding-left:16px;position:sticky;top:88px;height:fit-content;margin-top:40px}
+.marginnote b{display:block;font-family:var(--serif);font-weight:700;font-size:14px;color:var(--ink);letter-spacing:.1em;margin-bottom:8px}
+.marginnote p{margin:0 0 10px}
+.marginnote a{color:var(--zhu)}
+
+.article-foot{max-width:760px;margin:40px 0 0;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--sans);font-size:13.5px}
+.article-foot a:hover{color:var(--zhu)}
+
+footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 46px;font-family:var(--sans);font-size:12.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+
+@media (max-width:960px){
+  .page{width:calc(100% - 32px)}
+  .titlepage{grid-template-columns:1fr;padding:48px 0 44px;gap:30px}
+  .titlepage h1{font-size:clamp(40px,11vw,60px)}
+  .epigraph{grid-template-columns:1fr;gap:10px;padding:24px 0 28px}
+  .contents,.article-head,.article-grid{grid-template-columns:1fr;gap:26px}
+  .contents{padding-top:36px}
+  .toc a{grid-template-columns:40px 1fr;gap:12px;padding:20px 0}
+  .toc .when{display:none}
+  .toc .lead{display:block;padding:22px 0}
+  .toc .lead .no{display:block;margin-bottom:8px}
+  .toc .lead .thumb{display:block;height:160px;max-width:none;margin-bottom:14px}
+  .toc .lead .leadbody{display:block}
+  .running nav{display:none}
+  .running{padding:16px 0 12px;gap:12px}
+  .running .folio{display:none}
+  .running .ai{margin-left:auto}
+  .article-head{padding:38px 0 30px}
+  .prose{font-size:17px}
+  .marginnote{position:static;margin-top:0}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="running">
+  <a class="name" href="/"><img src="assets/logo.png" alt="">北门清燕</a>
+  <span class="folio">BmQy Notes　No. 180　二〇二六年</span>
+  <nav aria-label="主导航">
+    <a href="/">首页</a><a href="#contents">目录</a><a href="#contents">归档</a><a href="#article">标签</a><a href="#article">关于</a><a href="#article">友链</a>
+  </nav>
+  <button class="ai" type="button">✦ 问问 AI · Ctrl K</button>
+</header>
+
+<section class="titlepage">
+  <div class="main">
+    <p class="kicker">记 录　　折 腾　　日 常</p>
+    <div class="headline"><h1>北门清燕</h1><span class="seal" aria-hidden="true">燕</span></div>
+    <p class="desc">北门清燕的个人空间，分享生活、记录点滴，给回忆一个绽放的美丽。</p>
+    <nav class="entry" aria-label="快捷入口">
+      <a href="#article">继续折腾 astro</a>
+      <a href="#article">RSS 订阅</a>
+      <a href="#article">归档</a>
+      <a href="#article">关于作者</a>
+    </nav>
+  </div>
+  <aside>
+    <p class="aside-title">站点统计<small>卷 首 数 据</small></p>
+    <ul class="numlist">
+      <li><b>180</b><span>篇文章</span></li>
+      <li><b>10</b><span>个分类</span></li>
+      <li><b>121,581</b><span>总字数</span></li>
+    </ul>
+  </aside>
+</section>
+
+<section class="epigraph">
+  <span class="tag">今 日 一 句</span>
+  <blockquote>
+    “其实我不是强迫症。因为我一点儿也不强，一点也不破，只是正好没钱而已。”
+    <cite>出自 <a href="/1563.html">《其实我不是强迫症》</a></cite>
+  </blockquote>
+</section>
+
+<section class="contents" id="contents">
+  <aside>
+    <h2 class="sidetitle">目录<small>Contents</small></h2>
+    <div class="side-note">
+      <b>关于这个站点</b>
+      bmqy 记录技术折腾、工具实践和日常思考。内容由 Notion 管理，Astro 渲染，Cloudflare Workers 承载。
+      <a href="#article">关于作者</a>
+    </div>
+    <div class="sidetags">
+      <a href="#">快捷指令</a><a href="#">wordpress</a><a href="#">哪吒面板</a><a href="#">astro</a><a href="#">cloudflare</a><a href="#">dbeaver</a><a href="#">vscode</a>
+    </div>
+  </aside>
+
+  <ol class="toc">
+    <li>
+      <a class="lead" href="/2915.html">
+        <span class="no">01</span>
+        <span class="thumb"><img src="assets/dbeaver.png" alt="DBeaver WebDAV 备份插件"></span>
+        <span>
+          <h3>DBeaver WebDAV 备份插件</h3>
+          <p>一个面向 DBeaver 24/25+ 的 Eclipse/OSGi 插件，用于将 DBeaver 项目、脚本和凭据备份到 HTTPS WebDAV 端点。</p>
+        </span>
+        <span class="when">2026.07.31<em>燕坊清作</em></span>
+      </a>
+    </li>
+    <li>
+      <a href="/2677.html">
+        <span class="no">02</span>
+        <span>
+          <h3>【vscode扩展】apis-tester</h3>
+          <p>一个轻量级的 VS Code 扩展，在编辑器内快速测试和管理 API 接口，支持分组管理、导入导出与 WebDAV 云端同步。</p>
+        </span>
+        <span class="when">2026.02.04<em>燕坊清作</em></span>
+      </a>
+    </li>
+    <li>
+      <a href="/2676.html">
+        <span class="no">03</span>
+        <span>
+          <h3>Notion工具人bot</h3>
+          <p>一个强迫 AI 开发的、可部署到 Cloudflare Workers 上的 Telegram 机器人，用于管理 Notion 数据库与 GitHub 仓库绑定的内容。</p>
+        </span>
+        <span class="when">2025.04.05<em>燕坊清作</em></span>
+      </a>
+    </li>
+    <li>
+      <a href="#article">
+        <span class="no">04</span>
+        <span>
+          <h3>VPS橱窗 - 一个简单的哪吒面板主题</h3>
+          <p>给哪吒面板做的一个简单主题，把 VPS 状态摆成一个橱窗。</p>
+        </span>
+        <span class="when">2025.03.08<em>燕坊清作</em></span>
+      </a>
+    </li>
+    <li>
+      <a href="/2674.html">
+        <span class="no">05</span>
+        <span>
+          <h3>ios17.0可以安装Trollstore了</h3>
+          <p>ios17.0 终于可以安装 Trollstore 了。</p>
+        </span>
+        <span class="when">2024.09.03<em>清学小记</em></span>
+      </a>
+    </li>
+    <li>
+      <a href="/2672.html">
+        <span class="no">06</span>
+        <span>
+          <h3>windows服务器安装mysql踩坑指北</h3>
+          <p>记录下 windows 服务器安装 mysql 的踩坑大全，不全的欢迎补充。</p>
+        </span>
+        <span class="when">2024.06.27<em>清学小记</em></span>
+      </a>
+    </li>
+    <li>
+      <a href="#article">
+        <span class="no">07</span>
+        <span>
+          <h3>为哪吒面板增加视频背景</h3>
+          <p>给哪吒面板加一个视频背景，主打的就是一个为了好看。</p>
+        </span>
+        <span class="when">2024.06.18<em>燕坊清作</em></span>
+      </a>
+    </li>
+    <li>
+      <a href="/2670.html">
+        <span class="no">08</span>
+        <span>
+          <h3>继续折腾astro</h3>
+          <p>hexo 用了很长时间了，听说又有了新的基于 Markdown 的静态博客 astro。</p>
+        </span>
+        <span class="when">2024.06.13<em>燕坊清作</em></span>
+      </a>
+    </li>
+  </ol>
+</section>
+
+<div class="more">
+  <span>第 1 页　共 23 页</span>
+  <a href="#">继续翻阅下一页</a>
+</div>
+
+<article class="article" id="article">
+  <header class="article-head">
+    <div>
+      <div class="crumb"><a href="#contents">目录</a> / 清学小记 / 05</div>
+      <h1>ios17.0可以安装Trollstore了</h1>
+      <p class="lead">ios17.0 终于可以安装 Trollstore 了。</p>
+    </div>
+    <aside class="margin">
+      <b>二〇二四年九月三日</b>
+      清学小记　336 字　约 1 分钟
+      <div class="tags"><a href="#">TrollStore</a><a href="#">巨魔</a></div>
+    </aside>
+  </header>
+
+  <div class="article-grid">
+    <div class="article-body">
+      <figure>
+        <img src="assets/jian.jpg" alt="天空照片">
+        <figcaption>《一剑开天门》2023 年 8 月 19 日</figcaption>
+      </figure>
+      <div class="prose">
+        <p>分享下自己的安装步骤。</p>
+
+        <h2><i>壹</i>准备</h2>
+        <ul>
+          <li>安装 <a href="#">python3</a> 最新版本即可</li>
+          <li>安装最新版 <a href="#">iTunes</a></li>
+          <li>下载适合你电脑的 <a href="#">TrollRestore</a> 最新版</li>
+        </ul>
+
+        <h2><i>贰</i>安装</h2>
+        <h3><b>1</b>双击下载好的 <code>TrollRestore</code> 程序进行安装</h3>
+        <p>安装时会提示需要覆盖 <code>系统内APP</code>，如果你不确定要覆盖哪个，就按推荐的输入 <code>Tips</code>，以覆盖 <code>Tips APP</code>。</p>
+        <h3><b>2</b>安装完后手机会重启</h3>
+        <p>重启后找到手机上的 <code>Tips APP</code> 并打开，点按 <code>Install TrollStore</code> 文字按钮。安装好后还会重启，重启后桌面会出现 <code>TrollStore APP</code>。</p>
+        <h3><b>3</b>安装 Persistence Helper</h3>
+        <p>打开 <code>TrollStore</code> 后，点开 <code>settings</code>，点击 <code>Install Persistence Helper</code> 文字按钮，选择 <code>Tips</code>。</p>
+        <blockquote>之后，就可以完成安装巨魔了。</blockquote>
+
+        <h2><i>叁</i>官方文档</h2>
+        <p>更多介绍，请参考 <a href="#">官方文档</a>。</p>
+      </div>
+
+      <nav class="article-foot" aria-label="文章导航">
+        <a href="#">上一篇：windows服务器安装mysql踩坑指北</a>
+        <a href="#">下一篇：为哪吒面板增加视频背景</a>
+      </nav>
+    </div>
+
+    <aside class="marginnote">
+      <b>旁 注</b>
+      <p>本文是一篇操作步骤记录，原文写于 2024 年，部分链接可能已经失效。</p>
+      <p>最后修改：2024-09-03</p>
+      <p><a href="#contents">返回目录</a></p>
+    </aside>
+  </div>
+</article>
+
+<footer>
+  <span>© 2015–2026 北门清燕</span>
+  <span>Powered by bmqy / Astro / Cloudflare Workers / Notion</span>
+  <span>RSS / Sitemap</span>
+</footer>
+
+</div>
+</body>
+</html>

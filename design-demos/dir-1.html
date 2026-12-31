@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北门清燕 · 燕坊灯箱（主题方向一）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0b1220; --night-2:#101a2b; --night-3:#16233a;
+  --cream:#f2e6cd; --cream-soft:#cfc6b3; --dim:#a4b2c6;
+  --red:#e9562f; --blue:#5a82bd; --green:#5fb59a;
+  --line:rgba(242,230,205,.16);
+  --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  --serif:'Noto Serif SC','Songti SC','SimSun',serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(1100px 520px at 82% -8%, rgba(90,130,189,.20), transparent 62%),
+  radial-gradient(700px 380px at 4% 34%, rgba(233,86,47,.10), transparent 70%),
+  var(--night);
+  color:var(--cream);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:26px;height:66px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-weight:900;font-size:21px;letter-spacing:.06em}
+.brand img{width:34px;height:34px;border-radius:4px;outline:1px solid rgba(242,230,205,.35);outline-offset:3px}
+.nav{display:flex;gap:6px;margin-left:auto;font-size:14.5px}
+.nav a{padding:7px 12px;border-radius:2px;color:var(--cream-soft)}
+.nav a:hover,.nav a[aria-current]{color:var(--night);background:var(--cream)}
+.ai{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:2px;color:var(--cream);font-size:13.5px;background:var(--night-2)}
+.ai:hover{border-color:var(--red);color:var(--red)}
+.ai kbd{font-family:var(--mono);font-size:12px;padding:2px 5px;background:rgba(242,230,205,.1);border-radius:2px;color:var(--dim)}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 44px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:end}
+.kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.18em;color:var(--red);text-transform:uppercase;margin:0 0 8px}
+.giant{position:relative;line-height:.82;margin:0 0 6px;font-family:var(--serif);font-weight:900;font-size:clamp(150px,17vw,236px);letter-spacing:0}
+.giant .off{position:absolute;left:10px;top:8px;color:var(--red);opacity:.92}
+.giant .on{position:relative;background:repeating-linear-gradient(180deg,var(--cream) 0 3px,rgba(242,230,205,.18) 3px 6px,transparent 6px 10px);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(26px,2.6vw,36px);letter-spacing:.14em;margin:0 0 12px;color:var(--cream-soft)}
+.hero .tagline{margin:0;max-width:34em;color:var(--cream-soft);font-size:17px;line-height:1.9}
+.hero-right{display:grid;gap:14px}
+.stat-panel{border:1px solid var(--line);background:linear-gradient(180deg,var(--night-2),var(--night));padding:8px 22px 6px;box-shadow:0 24px 60px rgba(0,0,0,.32)}
+.stat-row{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.stat-row:last-child{border-bottom:0}
+.stat-row strong{font-family:var(--mono);font-size:clamp(26px,2.6vw,36px);font-weight:600;color:var(--cream);letter-spacing:-.02em;min-width:4.4ch}
+.stat-row span{color:var(--dim);font-size:14px}
+.stat-row em{margin-left:auto;font-style:normal;font-family:var(--serif);font-weight:900;color:rgba(242,230,205,.22);font-size:30px}
+.hero-links{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);font-size:13.5px;color:var(--cream-soft);background:rgba(242,230,205,.04)}
+.pill b{font-family:var(--mono);font-size:12px;color:var(--red);font-weight:600}
+.pill:hover{border-color:var(--cream);color:var(--cream)}
+
+/* ---------- quote board ---------- */
+.quote{display:grid;grid-template-columns:150px 1fr auto;gap:26px;align-items:center;margin:34px 0 0;padding:22px 26px;border:1px solid var(--line);background:
+  repeating-linear-gradient(90deg,rgba(242,230,205,.045) 0 1px,transparent 1px 26px), var(--night-2)}
+.quote .label{font-family:var(--serif);font-weight:900;color:var(--red);font-size:20px;letter-spacing:.1em}
+.quote p{margin:0;font-size:17px;color:var(--cream);line-height:1.85}
+.quote cite{font-style:normal;font-size:13px;color:var(--dim);white-space:nowrap}
+.quote cite:hover{color:var(--cream)}
+
+/* ---------- section heads ---------- */
+.section{padding:56px 0 0}
+.section-head{display:flex;align-items:baseline;gap:18px;margin-bottom:22px}
+.section-head h2{font-family:var(--serif);font-weight:900;font-size:24px;letter-spacing:.14em;margin:0}
+.section-head span{font-family:var(--mono);font-size:12.5px;color:var(--dim);letter-spacing:.08em}
+.section-head a{margin-left:auto;font-size:13.5px;color:var(--cream-soft);border-bottom:1px solid var(--line);padding-bottom:2px}
+.section-head a:hover{color:var(--cream);border-color:var(--cream)}
+
+/* ---------- category signs ---------- */
+.signs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.sign{display:inline-flex;align-items:baseline;gap:10px;padding:9px 15px;border:1px solid var(--line);background:var(--night-2);font-size:15px;color:var(--cream)}
+.sign small{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.sign:hover{background:var(--cream);color:var(--night)}
+.sign:hover small{color:var(--night)}
+.sign i{width:7px;height:7px;border-radius:50%;background:var(--h);box-shadow:0 0 10px var(--h)}
+
+/* ---------- post list ---------- */
+.feature{display:grid;grid-template-columns:1.15fr .85fr;gap:0;border:1px solid var(--line);background:var(--night-2);margin-bottom:8px}
+.feature .shot{position:relative;overflow:hidden;border-right:1px solid var(--line);min-height:300px}
+.feature .shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.feature .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,18,32,.55))}
+.feature .body{padding:30px 32px 26px;display:flex;flex-direction:column;justify-content:center}
+.feature .num{font-family:var(--mono);font-size:12px;color:var(--red);letter-spacing:.14em;margin-bottom:12px}
+.feature h3{font-family:var(--serif);font-weight:900;font-size:clamp(26px,2.5vw,36px);line-height:1.35;margin:0 0 14px;letter-spacing:.02em}
+.feature h3 a:hover{color:var(--red)}
+.feature p{margin:0 0 18px;color:var(--cream-soft);line-height:1.85}
+.meta{font-family:var(--mono);font-size:12.5px;color:var(--dim);display:flex;flex-wrap:wrap;gap:14px}
+.meta b{font-family:var(--sans);font-weight:500;color:var(--green)}
+
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:116px 1fr 130px;gap:22px;align-items:baseline;padding:19px 4px;border-bottom:1px solid var(--line);position:relative;transition:background .18s}
+.row:hover{background:rgba(242,230,205,.045)}
+.rowdate{display:flex;flex-direction:column;gap:5px}
+.rowdate time{font-family:var(--mono);font-size:12.5px;color:var(--dim);letter-spacing:.02em}
+.rowdate .cat{font-size:12.5px;color:var(--green)}
+.row .rowmain{min-width:0}
+.row h3{margin:0 0 4px;font-size:19px;font-weight:700;line-height:1.5;letter-spacing:.01em}
+.row h3 a:hover{color:var(--red)}
+.row p{margin:0;font-size:14px;color:var(--dim);line-height:1.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .tagcell{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.tagcell span{font-family:var(--mono);font-size:12px;color:var(--dim);border:1px solid var(--line);padding:2px 7px}
+.row:hover .tagcell span{border-color:rgba(242,230,205,.4);color:var(--cream-soft)}
+
+.pager{display:flex;justify-content:space-between;align-items:center;padding:30px 0 6px;font-family:var(--mono);font-size:13px;color:var(--dim)}
+.pager a{padding:8px 16px;border:1px solid var(--line);color:var(--cream)}
+.pager a:hover{background:var(--cream);color:var(--night)}
+
+/* ---------- article demo ---------- */
+.divider{margin:56px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;color:var(--dim);font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.divider b{color:var(--red);font-weight:600}
+.article{padding:54px 0 20px}
+.article-head{max-width:820px}
+.article-head h1{font-family:var(--serif);font-weight:900;font-size:clamp(32px,3.8vw,52px);line-height:1.35;letter-spacing:.02em;margin:16px 0 20px}
+.article-head .lead{font-size:18px;color:var(--cream-soft);line-height:1.9;margin:0 0 22px;max-width:38em}
+.article-cover{margin:34px 0 0;border:1px solid var(--line);background:var(--night-2)}
+.article-cover img{width:100%;height:420px;object-fit:cover;object-position:center 42%}
+.article-cover figcaption{padding:11px 16px;font-size:12.5px;color:var(--dim);border-top:1px solid var(--line)}
+.prose{max-width:760px;margin:44px auto 0;font-size:17.5px;line-height:1.98;color:#e7dcc5}
+.prose p{margin:0 0 1.4em}
+.prose h2{font-family:var(--serif);font-weight:900;font-size:27px;margin:2.1em 0 .8em;padding-left:18px;position:relative;letter-spacing:.04em}
+.prose h2::before{content:"";position:absolute;left:0;top:.28em;width:6px;height:.95em;background:var(--red)}
+.prose h3{font-size:19px;font-weight:700;margin:1.7em 0 .6em;color:var(--cream)}
+.prose h3 b{font-family:var(--mono);color:var(--red);font-weight:600;margin-right:8px}
+.prose a{color:#f1b08f;border-bottom:1px solid rgba(241,176,143,.4)}
+.prose a:hover{color:var(--red);border-color:var(--red)}
+.prose code{font-family:var(--mono);font-size:.86em;background:rgba(242,230,205,.1);padding:2px 6px;border-radius:2px;color:#f3d9b0}
+.prose ul,.prose ol{margin:0 0 1.4em;padding-left:1.4em}
+.prose li{margin:.35em 0}
+.prose li::marker{color:var(--red)}
+.prose blockquote{margin:1.8em 0;padding:20px 26px;border-left:3px solid var(--red);background:var(--night-2);color:var(--cream-soft);font-size:16.5px}
+.prose figure{margin:1.8em 0}
+.prose figure img{border:1px solid var(--line)}
+.prose pre{margin:1.6em 0;background:#070d17;border:1px solid var(--line);padding:10px 0 15px;overflow:auto;font-size:13.5px;line-height:1.75}
+.prose pre::before{content:"JSON";display:block;font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--red);padding:8px 20px 6px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.prose pre code{padding:0 20px;background:none;color:#d6ccb6;display:block}
+.post-nav{max-width:760px;margin:54px auto 0;display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:22px;font-size:14px}
+.post-nav a{color:var(--cream-soft)}
+.post-nav a:hover{color:var(--red)}
+
+footer{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 54px;font-size:13px;color:var(--dim)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}
+
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .feature{grid-template-columns:1fr}
+  .feature .shot{border-right:0;border-bottom:1px solid var(--line);min-height:0;max-height:260px}
+  .row{grid-template-columns:1fr;gap:5px;padding:17px 2px}
+  .rowdate{flex-direction:row;gap:12px;align-items:baseline}
+  .row .tagcell{justify-content:flex-start}
+  .row .cat{text-align:left;margin-top:2px}
+  .quote{grid-template-columns:1fr;gap:10px}
+  .nav{display:none}
+}
+@media (max-width:600px){
+  .wrap{width:calc(100% - 28px)}
+  .hero{padding:40px 0 30px}
+  .giant{font-size:128px}
+  .prose{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="assets/logo.png" alt="">北门清燕</a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/" aria-current="page">首页</a>
+      <a href="#cats">分类</a>
+      <a href="#list">归档</a>
+      <a href="#article">标签</a>
+      <a href="#article">关于</a>
+      <a href="#article">友链</a>
+    </nav>
+    <button class="ai" type="button"><span>✦</span><span>问问 AI</span><kbd>Ctrl K</kbd></button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">BMQY NOTES</p>
+        <div class="giant" aria-hidden="true"><span class="off">燕</span><span class="on">燕</span></div>
+        <h1>北门清燕</h1>
+        <p class="tagline">北门清燕的个人空间，分享生活、记录点滴，给回忆一个绽放的美丽。</p>
+      </div>
+      <div class="hero-right">
+        <div class="stat-panel" aria-label="站点统计">
+          <div class="stat-row"><strong>180</strong><span>篇文章</span><em>文</em></div>
+          <div class="stat-row"><strong>10</strong><span>个分类</span><em>类</em></div>
+          <div class="stat-row"><strong>121,581</strong><span>总字数</span><em>字</em></div>
+        </div>
+        <div class="hero-links">
+          <a class="pill" href="#article"><b>1</b>继续折腾 astro</a>
+          <a class="pill" href="#article"><b>2</b>RSS 订阅</a>
+          <a class="pill" href="#article"><b>3</b>问问 AI</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote">
+      <span class="label">今日一句</span>
+      <p>其实我不是强迫症。因为我一点儿也不强，一点也不破，只是正好没钱而已。</p>
+      <a class="cite" href="/article.html">出自《其实我不是强迫症》</a>
+    </div>
+  </section>
+
+  <section class="section" id="cats" style="padding-top:44px">
+    <div class="section-head"><h2>分类</h2><span>10 个分类</span><a href="#list">全部</a></div>
+    <div class="signs">
+      <a class="sign" href="#"><i style="--h:#5fb59a"></i>清学小记<small>60</small></a>
+      <a class="sign" href="#"><i style="--h:#e9562f"></i>燕坊清作<small>34</small></a>
+      <a class="sign" href="#"><i style="--h:#5a82bd"></i>燕美清照<small>21</small></a>
+      <a class="sign" href="#"><i style="--h:#d0a656"></i>燕衔春泥<small>19</small></a>
+      <a class="sign" href="#"><i style="--h:#c77fa5"></i>洗漱必吐<small>17</small></a>
+      <a class="sign" href="#"><i style="--h:#7ab58a"></i>一清二白<small>15</small></a>
+      <a class="sign" href="#"><i style="--h:#8b7fc7"></i>清思燕想<small>6</small></a>
+      <a class="sign" href="#"><i style="--h:#6fb3c9"></i>仿站服务<small>6</small></a>
+    </div>
+  </section>
+
+  <section class="section" id="list" style="padding-top:12px">
+    <div class="section-head"><h2>最近</h2><span>第 1 页 / 共 23 页</span><a href="#">全部归档</a></div>
+
+    <article class="feature">
+      <a class="shot" href="/2915.html"><img src="assets/dbeaver.png" alt="DBeaver WebDAV 备份插件截图"></a>
+      <div class="body">
+        <div class="num">2026-07-31　燕坊清作</div>
+        <h3><a href="/2915.html">DBeaver WebDAV 备份插件</a></h3>
+        <p>一个面向 DBeaver 24/25+ 的 Eclipse/OSGi 插件，把项目、脚本和凭据备份到 HTTPS WebDAV 端点。</p>
+        <div class="meta"><span>2915.html</span><span>1,167 字</span><span>约 4 分钟</span><span>dbeaver / webdav / eclipse</span></div>
+      </div>
+    </article>
+
+    <div class="rows">
+      <article class="row">
+        <div class="rowdate"><time>2026-02-04</time><span class="cat">燕坊清作</span></div>
+        <div class="rowmain">
+          <h3><a href="/2677.html">【vscode扩展】apis-tester</a></h3>
+          <p>一个轻量级的 VS Code 扩展，在编辑器内快速测试和管理 API 接口，支持分组管理、导入导出与 WebDAV 云端同步。</p>
+          </div>
+        <div class="tagcell"><span>api</span><span>vscode</span><span>postman</span></div>
+      </article>
+      <article class="row">
+        <div class="rowdate"><time>2025-04-05</time><span class="cat">燕坊清作</span></div>
+        <div class="rowmain">
+          <h3><a href="/2676.html">Notion工具人bot</a></h3>
+          <p>一个强迫 AI 开发的、可部署到 Cloudflare Workers 上的 Telegram 机器人，用于管理 Notion 数据库与 GitHub 仓库绑定的内容。</p>
+          </div>
+        <div class="tagcell"><span>cloudflare</span><span>telegram</span><span>notion</span></div>
+      </article>
+      <article class="row">
+        <div class="rowdate"><time>2025-03-08</time><span class="cat">燕坊清作</span></div>
+        <div class="rowmain">
+          <h3><a href="#article">VPS橱窗 - 一个简单的哪吒面板主题</a></h3>
+          <p>给哪吒面板做的一个简单主题，把 VPS 状态摆成一个橱窗。</p>
+          </div>
+        <div class="tagcell"><span>哪吒面板</span><span>vps</span><span>主题美化</span></div>
+      </article>
+      <article class="row">
+        <div class="rowdate"><time>2024-09-03</time><span class="cat">清学小记</span></div>
+        <div class="rowmain">
+          <h3><a href="/2674.html">ios17.0可以安装Trollstore了</a></h3>
+          <p>ios17.0 终于可以安装 Trollstore 了。</p>
+          </div>
+        <div class="tagcell"><span>TrollStore</span><span>巨魔</span></div>
+      </article>
+      <article class="row">
+        <div class="rowdate"><time>2024-06-27</time><span class="cat">清学小记</span></div>
+        <div class="rowmain">
+          <h3><a href="/2672.html">windows服务器安装mysql踩坑指北</a></h3>
+          <p>记录下 windows 服务器安装 mysql 的踩坑大全，不全的欢迎补充。</p>
+          </div>
+        <div class="tagcell"><span>windows</span><span>mysql</span></div>
+      </article>
+      <article class="row">
+        <div class="rowdate"><time>2024-06-13</time><span class="cat">燕坊清作</span></div>
+        <div class="rowmain">
+          <h3><a href="/2670.html">继续折腾astro</a></h3>
+          <p>hexo 用了很长时间了，听说又有了新的基于 Markdown 的静态博客 astro。</p>
+          </div>
+        <div class="tagcell"><span>astro</span><span>hexo</span><span>elog</span></div>
+      </article>
+    </div>
+
+    <nav class="pager" aria-label="分页">
+      <span>第 1 / 23 页</span>
+      <a href="#">下一页</a>
+    </nav>
+  </section>
+
+  <div class="divider"><b>文章页</b><span>文章页 2674.html</span></div>
+
+  <section class="article" id="article">
+    <header class="article-head">
+      <div class="meta"><span>2024-09-03</span><span>清学小记</span><span>336 字</span><span>约 1 分钟</span></div>
+      <h1>ios17.0可以安装Trollstore了</h1>
+      <p class="lead">ios17.0 终于可以安装 Trollstore 了。</p>
+      <div class="tags meta" style="gap:10px"><span style="color:#f1b08f">#TrollStore</span><span style="color:#f1b08f">#巨魔</span></div>
+    </header>
+
+    <figure class="article-cover">
+      <img src="assets/jian.jpg" alt="一剑开天门">
+      <figcaption>《一剑开天门》2023-08-19</figcaption>
+    </figure>
+
+    <div class="prose">
+      <p>分享下自己的安装步骤。</p>
+
+      <h2>准备</h2>
+      <ul>
+        <li>安装 <a href="#">python3</a> 最新版本即可</li>
+        <li>安装最新版 <a href="#">iTunes</a></li>
+        <li>下载适合你电脑的 <a href="#">TrollRestore</a> 最新版</li>
+      </ul>
+
+      <h2>安装</h2>
+      <ol>
+        <li>双击下载好的 <code>TrollRestore</code> 程序进行安装</li>
+        <li>安装时会提示需要覆盖 <code>系统内APP</code>，如果你不确定要覆盖哪个，就按推荐的输入 <code>Tips</code></li>
+        <li>安装完后手机会重启</li>
+        <li>重启后找到手机上的 <code>Tips APP</code>，并打开</li>
+        <li>打开后，点按 <code>Install TrollStore</code> 文字按钮</li>
+        <li>安装好后还会重启，重启后桌面会出现 <code>TrollStore APP</code></li>
+        <li>打开 <code>TrollStore</code> 后，点开 <code>settings</code>，点击 <code>Install Persistence Helper</code>，选择 <code>Tips</code></li>
+        <li>之后，就可以完成安装 <code>巨魔</code> 了</li>
+      </ol>
+
+      <h2>官方文档</h2>
+      <p>更多介绍，请参考 <a href="#">官方文档</a>。</p>
+    </div>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a href="#">← 上一篇：windows服务器安装mysql踩坑指北</a>
+      <a href="#">下一篇：为哪吒面板增加视频背景</a>
+    </nav>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2015–2026 北门清燕</span>
+    <span>Powered by bmqy / Astro / Cloudflare Workers / Notion</span>
+    <span>RSS / Sitemap</span>
+  </div>
+</footer>
+</body>
+</html>
