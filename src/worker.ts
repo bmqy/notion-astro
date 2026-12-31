@@ -85,7 +85,7 @@ async function readCachedResponse(request: Request) {
   if (!isPublicCacheRequest(request)) return undefined;
 
   const cached = await defaultCache.match(createCacheKey(request));
-  if (!cached) return undefined;
+  if (!cached || isHtmlResponse(cached)) return undefined;
 
   if (request.method === 'HEAD') {
     return new Response(null, {
@@ -99,7 +99,10 @@ async function readCachedResponse(request: Request) {
 }
 
 function cacheResponse(request: Request, response: Response, context: ExecutionContext) {
-  if (request.method !== 'GET' || !isPublicCacheRequest(request) || !isCacheableResponse(response)) return response;
+  if (request.method !== 'GET' || !isPublicCacheRequest(request)) return response;
+
+  if (isHtmlResponse(response)) return withNoStoreHeaders(response);
+  if (!isCacheableResponse(response)) return response;
 
   const headers = new Headers(response.headers);
   headers.set('Cache-Control', `public, max-age=${responseCacheTtlSeconds}`);
@@ -111,6 +114,22 @@ function cacheResponse(request: Request, response: Response, context: ExecutionC
 
   context.waitUntil(defaultCache.put(createCacheKey(request), cacheableResponse.clone()));
   return cacheableResponse;
+}
+
+function isHtmlResponse(response: Response) {
+  return (response.headers.get('Content-Type') || '').toLowerCase().includes('text/html');
+}
+
+function withNoStoreHeaders(response: Response) {
+  const headers = new Headers(response.headers);
+  headers.set('Cache-Control', 'no-store, no-cache, must-revalidate');
+  headers.set('CDN-Cache-Control', 'no-store');
+  headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
 }
 
 function isPublicCacheRequest(request: Request) {
