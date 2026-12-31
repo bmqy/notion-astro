@@ -3,6 +3,7 @@ import AgentDialog from '@/components/AgentDialog.astro';
 import FloatingActions from '@/components/FloatingActions.astro';
 import GoogleAnalytics from '@/components/GoogleAnalytics.astro';
 import JsonLd from '@/components/JsonLd.astro';
+import PixelScene from '@/components/PixelScene.astro';
 import TaxonomyPanel from '@/components/TaxonomyPanel.astro';
 import { getAgentConfig } from '@/lib/agent/config';
 import { site } from '@/lib/site';
@@ -43,6 +44,7 @@ const canonical = new URL(Astro.url.pathname, site.url);
 const posts = await getPosts();
 const agentConfig = getAgentConfig();
 const imageUrl = image ? new URL(image, site.url).toString() : undefined;
+const pixelTheme = site.theme === 'pixel';
 ---
 
 <!doctype html>
@@ -141,9 +143,10 @@ const imageUrl = image ? new URL(image, site.url).toString() : undefined;
     <main>
       <slot />
     </main>
-    <footer class="site-footer">
+    <footer class:list={['site-footer', { 'pixel-site-footer': pixelTheme }]}>
+      {pixelTheme && <PixelScene variant="footer" />}
       <p>© {site.copyrightYears} {site.title}</p>
-      <p>已经运行了 {site.runningDays} 天</p>
+      <p>{pixelTheme ? `UP ${site.runningDays} DAYS` : `已经运行了 ${site.runningDays} 天`}</p>
       {site.icp && <p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">{site.icp}</a></p>}
       <p>Powered by {site.authorName}</p>
     </footer>

@@ -1,0 +1,66 @@
+---
+import PostStats from '@/components/PostStats.astro';
+import type { BlogPost } from '@/lib/content';
+import { formatDate, getCategoryPath, getPostPath, isPostEdited } from '@/lib/posts';
+import { site } from '@/lib/site';
+
+type Props = {
+  post: BlogPost;
+  showCategory?: boolean;
+};
+
+const { post, showCategory = true } = Astro.props;
+const pixelTheme = site.theme === 'pixel';
+const date = post.data.date;
+const pixelDay = String(date.getDate()).padStart(2, '0');
+const pixelMonth = `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}`;
+const tags = post.data.tags.slice(0, 5);
+---
+
+{pixelTheme ? (
+  <article class:list={['post-row', 'pixel-post', { 'has-cover': post.data.cover }]}>
+    <div class="pixel-post-date">
+      <time datetime={date.toISOString()}>
+        <span class="pixel-day">{pixelDay}</span>
+        <span class="pixel-month">{pixelMonth}</span>
+      </time>
+      {showCategory && <a class="pixel-cat-pill" href={getCategoryPath(post.data.category)}>{post.data.category}</a>}
+    </div>
+    <div class="pixel-post-main">
+      <h2><a href={getPostPath(post.data.abbrlink)}>{post.data.title}</a></h2>
+      {(post.data.summary || post.data.seoDescription) && <p>{post.data.summary || post.data.seoDescription}</p>}
+      <div class="meta">
+        <PostStats post={post} />
+        {tags.map((tag) => <span># {tag}</span>)}
+        {isPostEdited(post) && <span class="edited-label">(已编辑)</span>}
+      </div>
+    </div>
+    {post.data.cover && (
+      <a class="pixel-post-shot" href={getPostPath(post.data.abbrlink)} aria-label={post.data.title}>
+        <img src={post.data.cover} alt="" loading="lazy" />
+      </a>
+    )}
+  </article>
+) : (
+  <article class:list={['post-row', { 'has-cover': post.data.cover }]}>
+    <div class="post-title-row">
+      <h2><a href={getPostPath(post.data.abbrlink)}>{post.data.title}</a></h2>
+      <PostStats post={post} />
+    </div>
+    <div class:list={['post-summary-row', { 'has-cover': post.data.cover }]}>
+      {post.data.cover && (
+        <a class="post-thumbnail" href={getPostPath(post.data.abbrlink)} aria-label={post.data.title}>
+          <img src={post.data.cover} alt="" loading="lazy" />
+        </a>
+      )}
+      <p>{post.data.summary || post.data.seoDescription}</p>
+    </div>
+    <div class="meta">
+      <span class="date-with-edit">
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        {isPostEdited(post) && <span class="edited-label">(已编辑)</span>}
+      </span>
+      {showCategory && <a href={getCategoryPath(post.data.category)}>{post.data.category}</a>}
+    </div>
+  </article>
+)}

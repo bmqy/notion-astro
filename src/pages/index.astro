@@ -1,9 +1,10 @@
 ---
 import Pagination from '@/components/Pagination.astro';
-import PostStats from '@/components/PostStats.astro';
+import PixelScene from '@/components/PixelScene.astro';
+import PostCard from '@/components/PostCard.astro';
 import TaxonomyPanel from '@/components/TaxonomyPanel.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { formatDate, getCategories, getCategoryPath, getPageItems, getPlainTextContent, getPostPath, getRandomItem, getTotalPages, getTotalWordCount, isPostEdited, sortPosts } from '@/lib/posts';
+import { getCategories, getCategoryPath, getPageItems, getPlainTextContent, getPostPath, getRandomItem, getTotalPages, getTotalWordCount, sortPosts } from '@/lib/posts';
 import { site } from '@/lib/site';
 import { getPosts } from '@/lib/runtime-content';
 import { buildWebsiteJsonLd } from '@/lib/structured-data';
@@ -26,24 +27,44 @@ const pagePosts = getPageItems(posts, 1, site.postsPerPage);
 const totalPages = getTotalPages(posts.length, site.postsPerPage);
 const categories = getCategories(posts);
 const totalWordCount = getTotalWordCount(posts);
+const pixelTheme = site.theme === 'pixel';
+const pixelCategoryColors = ['#5c755e', '#c9a39a', '#7c9482', '#d8b47e', '#b5795e', '#8fa6a0', '#a9a077', '#9a8fb0'];
+const pixelCategories = categories.map((category, index) => ({
+  category,
+  count: posts.filter((post) => post.data.category === category).length,
+  color: pixelCategoryColors[index % pixelCategoryColors.length],
+}));
 ---
 
 <BaseLayout title={site.title} description={site.description} schemas={[buildWebsiteJsonLd()]}>
-  <section class="home-hero">
+  <section class:list={['home-hero', { 'pixel-home-hero': pixelTheme }]}>
     <div>
-      <p class="eyebrow">BmQy Notes</p>
+      <p class="eyebrow">{pixelTheme ? 'BMQY NOTES · PIXEL' : 'BmQy Notes'}</p>
       <h1>{site.title}</h1>
       <p>{site.description}</p>
     </div>
-    <div class="hero-panel" aria-label="站点统计">
-      <strong>{posts.length}</strong>
-      <span>篇文章</span>
-      <strong>{categories.length}</strong>
-      <span>个分类</span>
-      <strong>{totalWordCount.toLocaleString('zh-CN')}</strong>
-      <span>总字数</span>
-    </div>
+    {pixelTheme ? (
+      <PixelScene />
+    ) : (
+      <div class="hero-panel" aria-label="站点统计">
+        <strong>{posts.length}</strong>
+        <span>篇文章</span>
+        <strong>{categories.length}</strong>
+        <span>个分类</span>
+        <strong>{totalWordCount.toLocaleString('zh-CN')}</strong>
+        <span>总字数</span>
+      </div>
+    )}
   </section>
+
+  {pixelTheme && (
+    <section class="pixel-stats" aria-label="站点统计">
+      <div class="pixel-stat"><b>{posts.length}</b><span>篇文章</span></div>
+      <div class="pixel-stat"><b>{categories.length}</b><span>个分类</span></div>
+      <div class="pixel-stat"><b>{totalWordCount.toLocaleString('zh-CN')}</b><span>总字数</span></div>
+      <div class="pixel-stat"><b>{site.runningDays}</b><span>运行天数</span></div>
+    </section>
+  )}
 
   <section class="notice-strip" aria-label="站点说明">
     <p data-notice-content>{noticeText || '配置 NOTICE_CATEGORY 后，这里会随机展示该分类中的一篇文章内容。'}</p>
@@ -72,32 +93,36 @@ const totalWordCount = getTotalWordCount(posts);
     }
   </script>
 
+  {pixelTheme && pixelCategories.length > 0 && (
+    <>
+      <div class="pixel-section-head">
+        <h2>分类</h2>
+        <span class="pix">CATEGORIES</span>
+        <a href="/category/">全部</a>
+      </div>
+      <nav class="pixel-cats" aria-label="文章分类">
+        {pixelCategories.map((item) => (
+          <a class="pixel-cat" href={getCategoryPath(item.category)} style={`--c: ${item.color}`}>
+            <i aria-hidden="true" />
+            {item.category}
+            <small>{item.count}</small>
+          </a>
+        ))}
+      </nav>
+    </>
+  )}
+
   <section class="content-grid">
     <div class="post-list">
+      {pixelTheme && (
+        <div class="pixel-section-head pixel-list-head">
+          <h2>最近</h2>
+          <span class="pix">LATEST · PAGE 01</span>
+          <a href="/archive/">归档</a>
+        </div>
+      )}
       {pagePosts.length > 0 ? (
-        pagePosts.map((post) => (
-          <article class:list={['post-row', { 'has-cover': post.data.cover }]}>
-            <div class="post-title-row">
-              <h2><a href={getPostPath(post.data.abbrlink)}>{post.data.title}</a></h2>
-              <PostStats post={post} />
-            </div>
-            <div class:list={['post-summary-row', { 'has-cover': post.data.cover }]}> 
-              {post.data.cover && (
-                <a class="post-thumbnail" href={getPostPath(post.data.abbrlink)} aria-label={post.data.title}>
-                  <img src={post.data.cover} alt="" loading="lazy" />
-                </a>
-              )}
-              <p>{post.data.summary || post.data.seoDescription}</p>
-            </div>
-            <div class="meta">
-              <span class="date-with-edit">
-                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-                {isPostEdited(post) && <span class="edited-label">(已编辑)</span>}
-              </span>
-              <a href={getCategoryPath(post.data.category)}>{post.data.category}</a>
-            </div>
-          </article>
-        ))
+        pagePosts.map((post) => <PostCard post={post} />)
       ) : (
         <section class="empty-state">
           <h2>还没有文章</h2>

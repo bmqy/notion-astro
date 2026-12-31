@@ -84,7 +84,7 @@ AI_TIMEOUT_MS=45000
 AI_RATE_LIMIT_RPM=12
 ```
 
-需要把 Notion Database 分享给你的 Notion Integration，否则 API 无法读取。当前部署环境是静态资源 Worker，`NOTION_TOKEN`、`NOTION_DATABASE_ID`、`SYNC_SECRET` 和 `NOTION_TIMEOUT_MS` 应配置在 Cloudflare 的构建时环境变量中；Worker 会在构建时把这些服务端配置注入同步代码，不会输出到浏览器静态资源。页面配置项也可以放在构建时环境变量中。`SITE_LOGO` 控制页头和作者头像使用的 Logo，支持站内路径或完整图片 URL，留空则使用站点默认 Logo；`SITE_FAVICON` 控制浏览器标签页图标，默认为 `/favicon.ico`；`SITE_AUTHOR` 和 `SITE_AUTHOR_BIO` 控制首页侧边栏和关于页作者信息；`SITE_THEME` 控制站点主题配色，可选 `mint` 或 `blue`；`SITE_SINCE` 控制页脚版权起始年份和运行天数，`SITE_ICP` 控制页脚 ICP 备案号展示，留空则不展示；`POSTS_PER_PAGE` 控制首页、分类页和标签页每页显示的文章数量；`NOTICE_CATEGORY` 控制首页提示条随机展示哪个分类中的文章纯文本内容；`CONTACT_QQ`、`CONTACT_EMAIL`、`CONTACT_GITHUB`、`CONTACT_TELEGRAM` 控制右下角悬浮联系按钮，留空则不展示对应按钮。
+需要把 Notion Database 分享给你的 Notion Integration，否则 API 无法读取。当前部署环境是静态资源 Worker，`NOTION_TOKEN`、`NOTION_DATABASE_ID`、`SYNC_SECRET` 和 `NOTION_TIMEOUT_MS` 应配置在 Cloudflare 的构建时环境变量中；Worker 会在构建时把这些服务端配置注入同步代码，不会输出到浏览器静态资源。页面配置项也可以放在构建时环境变量中。`SITE_LOGO` 控制页头和作者头像使用的 Logo，支持站内路径或完整图片 URL，留空则使用站点默认 Logo；`SITE_FAVICON` 控制浏览器标签页图标，默认为 `/favicon.ico`；`SITE_AUTHOR` 和 `SITE_AUTHOR_BIO` 控制首页侧边栏和关于页作者信息；`SITE_THEME` 控制站点主题配色，可选 `mint`、`blue` 或 `pixel`（像素清居）；`SITE_SINCE` 控制页脚版权起始年份和运行天数，`SITE_ICP` 控制页脚 ICP 备案号展示，留空则不展示；`POSTS_PER_PAGE` 控制首页、分类页和标签页每页显示的文章数量；`NOTICE_CATEGORY` 控制首页提示条随机展示哪个分类中的文章纯文本内容；`CONTACT_QQ`、`CONTACT_EMAIL`、`CONTACT_GITHUB`、`CONTACT_TELEGRAM` 控制右下角悬浮联系按钮，留空则不展示对应按钮。
 
 RESTful API 默认开启，提供 `/api/recent.json`、`/api/search.json`、`/api/swiper.json`、`/api/articles/[slug].json` 和 `/api/posts/[page].json`。`RESTFUL_ENABLE=false` 可关闭接口，`RESTFUL_PAGE_SIZE` 控制最近文章和分页接口的数量，`RESTFUL_SWIPERS` 使用逗号分隔需要返回的文章 `slug`。
 

@@ -1,8 +1,8 @@
 ---
 import Pagination from '@/components/Pagination.astro';
-import PostStats from '@/components/PostStats.astro';
+import PostCard from '@/components/PostCard.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { formatDate, getPageItems, getPostPath, getTagPath, getTotalPages, isPostEdited, sortPosts } from '@/lib/posts';
+import { getPageItems, getTagPath, getTotalPages, sortPosts } from '@/lib/posts';
 import { getPosts } from '@/lib/runtime-content';
 import { site } from '@/lib/site';
 import { buildBreadcrumbJsonLd } from '@/lib/structured-data';
@@ -28,28 +28,7 @@ const tagPath = getTagPath(tag);
     <h1>{tag}</h1>
   </section>
   <section class="post-list narrow">
-    {pagePosts.map((post) => (
-      <article class:list={['post-row', { 'has-cover': post.data.cover }]}>
-        <div class="post-title-row">
-          <h2><a href={getPostPath(post.data.abbrlink)}>{post.data.title}</a></h2>
-          <PostStats post={post} />
-        </div>
-        <div class:list={['post-summary-row', { 'has-cover': post.data.cover }]}> 
-          {post.data.cover && (
-            <a class="post-thumbnail" href={getPostPath(post.data.abbrlink)} aria-label={post.data.title}>
-              <img src={post.data.cover} alt="" loading="lazy" />
-            </a>
-          )}
-          <p>{post.data.summary || post.data.seoDescription}</p>
-        </div>
-        <div class="meta">
-          <span class="date-with-edit">
-            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-            {isPostEdited(post) && <span class="edited-label">(已编辑)</span>}
-          </span>
-        </div>
-      </article>
-    ))}
+    {pagePosts.map((post) => <PostCard post={post} />)}
     <Pagination currentPage={1} totalPages={totalPages} firstPagePath={tagPath} pagePathPrefix={tagPath} />
   </section>
 </BaseLayout>

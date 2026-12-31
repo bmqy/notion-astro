@@ -3,6 +3,14 @@
   "compatibility_date": "2026-09-18",
   "compatibility_flags": ["nodejs_compat"],
   "keep_vars": true,
+  "vars": {
+    "AI_BASE_URL": "https://tokengo.887776.xyz/v1",
+    "AI_MODEL": "deepseek-v4.1-flash",
+    "SITE_DESCRIPTION": "北门清燕的个人空间，分享生活、记录点滴，给回忆一个绽放的美丽。",
+    "SITE_KEYWORDS": "北门清燕,清思燕想,燕衔春泥,燕美清照,燕坊清作,洗漱必吐,一清二白",
+    "SITE_SINCE": "2014",
+    "SITE_THEME": "pixel"
+  },
   "main": "./src/worker.ts",
   "assets": {
     "directory": "./dist/client",
