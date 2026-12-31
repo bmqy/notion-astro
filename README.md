@@ -132,6 +132,19 @@ npm run build
 npx wrangler deploy
 ```
 
+## 缓存与部署注意事项
+
+- Worker 会对所有 `text/html` 页面响应设置 `Cache-Control: no-store, no-cache, must-revalidate` 和 `CDN-Cache-Control: no-store`，避免部署后仍返回旧 HTML 而引用到新版哈希 CSS/JS，导致页面样式错乱。
+- `/_astro/*` 由 Astro 生成带内容哈希的文件名，并设置为长期 `immutable` 缓存；发布新版本时哈希会变化，不需要手动处理。
+- 不要在 Cloudflare 控制台给首页、文章页、分类页等 HTML 路由配置 `Cache Everything` 或 Edge Cache TTL；如需额外保险，可用 Cache Rules 对 HTML 路径设置 Bypass cache。
+- 建议把 Cloudflare 的 Browser Cache TTL 设为 `Respect Existing Headers`，避免 CDN 覆盖 Worker 返回的缓存策略。
+- 如果历史版本已经缓存过旧 HTML，发布修复后在 Cloudflare 控制台执行一次 Purge Cache（或只清理对应 HTML URL）；之后 HTML 为 `no-store`，不会再出现此问题。
+- 部署后可用下面的命令确认缓存状态，HTML 不应出现 `cf-cache-status: HIT`：
+
+```bash
+curl -I https://bmqy.net/2915.html
+```
+
 首次部署后，第一次访问首页、文章页、分类页或 API 时，Worker 会发现 R2 没有 `notion/content.json`，自动执行一批 Notion 同步；之后由每 30 分钟创建的 Workflow 实例在同一次任务中继续完成所有批次。因此不需要手动触发首次同步。Workflow schedule 使用 `wrangler.jsonc` 中的 `*/30 * * * *`，时间为 UTC。
 
 如果首次同步失败，Worker 会返回 `503`，不会伪装成空博客；请查看 Cloudflare Worker Logs，重点检查 `NOTION_TOKEN`、`NOTION_DATABASE_ID`、Notion Database 分享权限和字段配置。同步失败后会在 60 秒后自动重试。

@@ -99,9 +99,8 @@ async function readCachedResponse(request: Request) {
 }
 
 function cacheResponse(request: Request, response: Response, context: ExecutionContext) {
-  if (request.method !== 'GET' || !isPublicCacheRequest(request)) return response;
-
   if (isHtmlResponse(response)) return withNoStoreHeaders(response);
+  if (request.method !== 'GET' || !isPublicCacheRequest(request)) return response;
   if (!isCacheableResponse(response)) return response;
 
   const headers = new Headers(response.headers);
