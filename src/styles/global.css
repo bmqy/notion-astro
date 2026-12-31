@@ -3647,6 +3647,11 @@ body.theme-pixel .agent-context-toggle {
     max-width: 520px;
   }
 
+  body.theme-pixel .pixel-stats-home,
+  body.theme-pixel .pixel-cats-section {
+    display: none;
+  }
+
   body.theme-pixel .pixel-stats {
     grid-template-columns: 1fr 1fr;
   }

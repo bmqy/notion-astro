@@ -58,7 +58,7 @@ const pixelCategories = categories.map((category, index) => ({
   </section>
 
   {pixelTheme && (
-    <section class="pixel-stats" aria-label="站点统计">
+    <section class="pixel-stats pixel-stats-home" aria-label="站点统计">
       <div class="pixel-stat"><b>{posts.length}</b><span>篇文章</span></div>
       <div class="pixel-stat"><b>{categories.length}</b><span>个分类</span></div>
       <div class="pixel-stat"><b>{totalWordCount.toLocaleString('zh-CN')}</b><span>总字数</span></div>
@@ -94,13 +94,13 @@ const pixelCategories = categories.map((category, index) => ({
   </script>
 
   {pixelTheme && pixelCategories.length > 0 && (
-    <>
+    <div class="pixel-cats-section">
       <div class="pixel-section-head">
         <h2>分类</h2>
         <span class="pix">CATEGORIES</span>
         <a href="/category/">全部</a>
       </div>
-      <nav class="pixel-cats" aria-label="文章分类">
+      <nav class="pixel-cats pixel-cats-home" aria-label="文章分类">
         {pixelCategories.map((item) => (
           <a class="pixel-cat" href={getCategoryPath(item.category)} style={`--c: ${item.color}`}>
             <i aria-hidden="true" />
@@ -109,7 +109,7 @@ const pixelCategories = categories.map((category, index) => ({
           </a>
         ))}
       </nav>
-    </>
+    </div>
   )}
 
   <section class="content-grid">
