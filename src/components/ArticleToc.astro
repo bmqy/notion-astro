@@ -1,0 +1,113 @@
+---
+import type { TocHeading } from '@/lib/toc';
+
+type Props = {
+  headings: TocHeading[];
+  variant?: 'sidebar' | 'inline';
+};
+
+const { headings, variant = 'sidebar' } = Astro.props;
+const minLevel = Math.min(...headings.map((heading) => heading.level));
+---
+
+{
+  variant === 'inline' ? (
+    <details class="article-toc article-toc-inline">
+      <summary>文章目录</summary>
+      <nav aria-label="文章目录">
+        <ol>
+          {headings.map((heading) => (
+            <li data-level={heading.level - minLevel}>
+              <a href={`#${heading.id}`} data-toc-link={heading.id}>
+                {heading.text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </details>
+  ) : (
+    <aside class="article-toc article-toc-sidebar" aria-label="文章目录">
+      <p class="article-toc-title">目录</p>
+      <nav aria-label="文章目录">
+        <ol>
+          {headings.map((heading) => (
+            <li data-level={heading.level - minLevel}>
+              <a href={`#${heading.id}`} data-toc-link={heading.id}>
+                {heading.text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </aside>
+  )
+}
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-toc-link]')];
+  const headings = [
+    ...document.querySelectorAll<HTMLElement>('.prose h1[id], .prose h2[id], .prose h3[id]'),
+  ];
+
+  if (links.length > 0 && headings.length > 0) {
+    const linksById = new Map<string, HTMLAnchorElement[]>();
+    for (const link of links) {
+      const id = link.dataset.tocLink || '';
+      const list = linksById.get(id) ?? [];
+      list.push(link);
+      linksById.set(id, list);
+    }
+
+    let activeId = '';
+    const setActive = (id: string) => {
+      if (!id || id === activeId) return;
+      activeId = id;
+
+      for (const [headingId, headingLinks] of linksById) {
+        const current = headingId === id;
+        for (const link of headingLinks) {
+          link.classList.toggle('is-active', current);
+          if (current) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        }
+      }
+    };
+
+    let frame = 0;
+    const updateActive = () => {
+      frame = 0;
+      const offset = 120;
+      let currentId = headings[0].id;
+
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top <= offset) {
+          currentId = heading.id;
+        } else {
+          break;
+        }
+      }
+
+      setActive(currentId);
+    };
+
+    const scheduleUpdate = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(updateActive);
+    };
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    updateActive();
+
+    const inlineToc = document.querySelector<HTMLDetailsElement>('.article-toc-inline');
+    for (const link of links) {
+      link.addEventListener('click', () => {
+        if (inlineToc) inlineToc.open = false;
+      });
+    }
+  }
+</script>
