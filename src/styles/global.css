@@ -3643,8 +3643,8 @@ body.theme-pixel .agent-context-toggle {
     font-size: clamp(2rem, 8vw, 2.9rem);
   }
 
-  body.theme-pixel .pixel-frame {
-    max-width: 520px;
+  body.theme-pixel .home-hero .pixel-frame {
+    display: none;
   }
 
   body.theme-pixel .pixel-stats-home,
