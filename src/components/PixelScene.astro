@@ -30,13 +30,15 @@ const seal = title ? Array.from(title.trim()).slice(-2) : [];
     </svg>
     {title && (
       <div class="pixel-inscription">
-        <h1 class="pixel-inscription-title">{title}</h1>
+        <div class="pixel-inscription-title-row">
+          <h1 class="pixel-inscription-title">{title}</h1>
+          {seal.length > 0 && (
+            <span class="pixel-seal" aria-hidden="true">
+              {seal.map((char) => <span>{char}</span>)}
+            </span>
+          )}
+        </div>
         {description && <p class="pixel-inscription-desc">{description}</p>}
-        {seal.length > 0 && (
-          <span class="pixel-seal" aria-hidden="true">
-            {seal.map((char) => <span>{char}</span>)}
-          </span>
-        )}
       </div>
     )}
     <figcaption class="pixel-caption">

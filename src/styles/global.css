@@ -2343,6 +2343,14 @@ body.agent-dialog-open {
   }
 }
 
+@font-face {
+  font-family: 'Hero Ink';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/mashanzheng.woff2') format('woff2');
+}
+
 /* ==================== pixel theme ==================== */
 body.theme-pixel {
   --paper: #f7f3e8;
@@ -2361,6 +2369,7 @@ body.theme-pixel {
   --serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
   --sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
   --pix: 'Silkscreen', 'Noto Sans SC', monospace;
+  --brush: 'Hero Ink', 'Ma Shan Zheng', 'STKaiti', 'KaiTi', serif;
   --bg: var(--paper);
   --surface: #fbf8f0;
   --surface-soft: var(--paper-2);
@@ -2583,25 +2592,32 @@ body.theme-pixel .pixel-scene {
 
 body.theme-pixel .pixel-inscription {
   position: absolute;
-  top: 18px;
-  right: 34px;
-  bottom: 18px;
+  top: 10px;
+  right: 28px;
+  bottom: 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 3px;
+  pointer-events: none;
+}
+
+body.theme-pixel .pixel-inscription-title-row {
   display: flex;
   flex-direction: row-reverse;
   align-items: flex-start;
-  gap: 12px;
-  text-align: right;
-  pointer-events: none;
+  gap: 6px;
 }
 
 body.theme-pixel .pixel-inscription-title {
   margin: 0;
   color: var(--ink);
-  font-family: var(--serif);
-  font-size: clamp(1rem, 1.4vw, 1.22rem);
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  line-height: 1.25;
+  font-family: var(--brush);
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  line-height: 1.15;
   text-shadow: 0 1px 0 rgba(247, 243, 232, 0.8);
   white-space: nowrap;
   writing-mode: vertical-rl;
@@ -2613,10 +2629,11 @@ body.theme-pixel .pixel-inscription-desc {
   max-height: 100%;
   overflow: hidden;
   color: var(--ink-2);
-  font-family: var(--serif);
+  font-family: var(--brush);
   font-size: 0.6rem;
-  letter-spacing: 0.08em;
-  line-height: 1.65;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  text-align: right;
   writing-mode: vertical-rl;
   text-orientation: upright;
 }
@@ -2629,8 +2646,8 @@ body.theme-pixel .pixel-seal {
   padding: 2px 3px;
   border: 1.5px solid var(--clay);
   color: var(--clay);
-  font-family: var(--serif);
-  font-size: 0.54rem;
+  font-family: var(--brush);
+  font-size: 0.62rem;
   font-weight: 700;
   line-height: 1.1;
   text-align: center;
@@ -3696,23 +3713,45 @@ body.theme-pixel .agent-context-toggle {
   }
 
   body.theme-pixel .pixel-inscription {
-    top: 5px;
-    right: 7px;
-    bottom: 5px;
+    top: 6px;
+    right: 8px;
+    left: auto;
+    bottom: 6px;
+    gap: 3px;
+    align-items: flex-end;
+    width: 44%;
+    flex-wrap: nowrap;
+  }
+
+  body.theme-pixel .pixel-inscription-title-row {
     gap: 4px;
   }
 
   body.theme-pixel .pixel-inscription-title {
-    font-size: clamp(0.82rem, 3.8vw, 1.05rem);
-    letter-spacing: 0.16em;
+    font-size: clamp(0.95rem, 4.2vw, 1.1rem);
+    letter-spacing: 0.06em;
+    line-height: 1.15;
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
   }
 
   body.theme-pixel .pixel-inscription-desc {
-    display: none;
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 0.58rem;
+    letter-spacing: 0;
+    line-height: 1.35;
+    text-align: right;
+    word-break: break-word;
+    display: block;
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
   }
 
   body.theme-pixel .pixel-seal {
-    font-size: 0.42rem;
+    font-size: 0.4rem;
   }
 
   body.theme-pixel .pixel-stats-home,
