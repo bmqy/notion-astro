@@ -3634,45 +3634,42 @@ body.theme-pixel .agent-context-toggle {
 
 @media (max-width: 900px) {
   body.theme-pixel .home-hero {
-    position: relative;
-    display: block;
-    padding: 0;
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 0 16px;
+    border-bottom: 1px solid var(--pixel-line);
   }
 
   body.theme-pixel .home-hero > div {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    width: 100%;
-    padding: 14px 20px 22px;
-    pointer-events: none;
+    order: 1;
+    padding: 0;
   }
 
-  body.theme-pixel .home-hero > div::before {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(
-      to bottom,
-      rgba(247, 243, 232, 0.96) 0%,
-      rgba(247, 243, 232, 0.9) 58%,
-      rgba(247, 243, 232, 0.5) 84%,
-      rgba(247, 243, 232, 0) 100%
-    );
-    content: '';
+  body.theme-pixel .home-hero .pixel-frame {
+    order: 2;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    overflow: hidden;
+  }
+
+  body.theme-pixel .home-hero .pixel-frame::before,
+  body.theme-pixel .home-hero .pixel-frame::after {
+    display: none;
+  }
+
+  body.theme-pixel .home-hero .pixel-frame figcaption {
+    display: none;
   }
 
   body.theme-pixel .home-hero .pixel-scene {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: auto;
-    opacity: 0.9;
+    aspect-ratio: 104 / 42;
   }
 
   body.theme-pixel .home-hero .eyebrow {
@@ -3689,26 +3686,7 @@ body.theme-pixel .agent-context-toggle {
 
   body.theme-pixel .home-hero p {
     font-size: 0.76rem;
-    line-height: 1.4;
-  }
-
-  body.theme-pixel .home-hero .pixel-frame {
-    width: 100%;
-    max-width: none;
-    height: 184px;
-    border: 0;
-    padding: 0;
-    background: transparent;
-    overflow: hidden;
-  }
-
-  body.theme-pixel .home-hero .pixel-frame::before,
-  body.theme-pixel .home-hero .pixel-frame::after {
-    display: none;
-  }
-
-  body.theme-pixel .home-hero .pixel-frame figcaption {
-    display: none;
+    line-height: 1.45;
   }
 
   body.theme-pixel .pixel-stats-home,
