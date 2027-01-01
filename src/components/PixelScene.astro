@@ -11,10 +11,11 @@ const seal = title ? Array.from(title.trim()).slice(-2) : [];
 
 {variant === 'hero' ? (
   <figure class="pixel-frame pixel-scroll">
-    <span class="pixel-scroll-rod pixel-scroll-rod-top" aria-hidden="true"></span>
-    <div class="pixel-scroll-mounting">
-      <div class="pixel-painting">
-    <svg
+    <div class="pixel-scroll-body">
+      <span class="pixel-scroll-rod pixel-scroll-rod-left" aria-hidden="true"></span>
+      <div class="pixel-scroll-mounting">
+        <div class="pixel-painting">
+          <svg
           class="pixel-scene"
           viewBox="0 0 104 28"
           xmlns="http://www.w3.org/2000/svg"
@@ -44,9 +45,10 @@ const seal = title ? Array.from(title.trim()).slice(-2) : [];
             {description && <p class="pixel-inscription-desc">{description}</p>}
           </div>
         )}
+        </div>
       </div>
+      <span class="pixel-scroll-rod pixel-scroll-rod-right" aria-hidden="true"></span>
     </div>
-    <span class="pixel-scroll-rod pixel-scroll-rod-bottom" aria-hidden="true"></span>
     <figcaption class="pixel-caption">
       <span>SCENE 01</span>
       <span>远山 · 归鸟 · 淡日</span>
