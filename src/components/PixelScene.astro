@@ -1,52 +1,45 @@
 ---
 type Props = {
   variant?: 'hero' | 'footer';
+  title?: string;
+  description?: string;
 };
 
-const { variant = 'hero' } = Astro.props;
+const { variant = 'hero', title, description } = Astro.props;
+const seal = title ? Array.from(title.trim()).slice(-2) : [];
 ---
 
 {variant === 'hero' ? (
   <figure class="pixel-frame">
     <svg
       class="pixel-scene"
-      viewBox="0 0 104 54"
+      viewBox="0 0 104 28"
       xmlns="http://www.w3.org/2000/svg"
       shape-rendering="crispEdges"
       aria-hidden="true"
     >
-      <rect width="104" height="54" fill="#F7F3E8"></rect>
-      <path
-        fill="#F4E8D2"
-        d="M72 1h1v1h-1zM68 2h9v1h-9zM67 3h11v1h-11zM66 4h13v1h-13zM65 5h15v1h-15zM64 6h17v1h-17zM64 7h17v1h-17zM64 8h17v1h-17zM64 9h17v1h-17zM63 10h19v1h-19zM64 11h17v1h-17zM64 12h17v1h-17zM64 13h17v1h-17zM64 14h17v1h-17zM65 15h15v1h-15zM66 16h13v1h-13zM67 17h11v1h-11zM68 18h9v1h-9zM72 19h1v1h-1z"
-      ></path>
-      <path
-        fill="#FDFBF4"
-        d="M40 6h2v1h-2zM38 7h7v1h-7zM36 8h11v1h-11zM12 10h6v1h-6zM10 11h11v1h-11zM8 12h15v1h-15zM28 18h4v1h-4zM26 19h8v1h-8zM90 19h5v1h-5zM88 20h9v1h-9z"
-      ></path>
-      <path fill="#EFE9DA" d="M38 9h6v1h-6zM10 13h10v1h-10zM28 20h3v1h-3zM90 21h4v1h-4z"></path>
-      <path
-        fill="#4E4A42"
-        d="M18 16h1v1h-1zM22 16h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM20 18h1v1h-1zM26 22h1v1h-1zM30 22h1v1h-1zM29 23h1v1h-1z"
-      ></path>
-      <path
-        fill="#DFE4D8"
-        d="M41 19h8v1h-8zM39 20h11v1h-11zM69 20h7v1h-7zM15 21h7v1h-7zM37 21h15v1h-15zM66 21h13v1h-13zM12 22h13v1h-13zM35 22h19v1h-19zM64 22h17v1h-17zM92 22h9v1h-9zM9 23h19v1h-19zM33 23h23v1h-23zM62 23h21v1h-21zM89 23h15v1h-15zM7 24h23v1h-23zM31 24h27v1h-27zM60 24h25v1h-25zM86 24h18v1h-18zM4 25h100v1h-100zM0 26h104v1h-104zM0 27h104v1h-104z"
-      ></path>
-      <path
-        fill="#C7D3C5"
-        d="M2 28h13v1h-13zM21 28h19v1h-19zM50 28h17v1h-17zM78 28h17v1h-17zM0 29h18v1h-18zM19 29h23v1h-23zM48 29h21v1h-21zM76 29h21v1h-21zM0 30h72v1h-72zM73 30h27v1h-27zM0 31h104v1h-104zM0 32h104v1h-104z"
-      ></path>
-      <path
-        fill="#ABBDAD"
-        d="M21 33h7v1h-7zM44 33h13v1h-13zM75 33h7v1h-7zM18 34h13v1h-13zM42 34h17v1h-17zM72 34h13v1h-13zM15 35h19v1h-19zM40 35h21v1h-21zM69 35h19v1h-19zM12 36h52v1h-52zM66 36h25v1h-25zM7 37h89v1h-89zM0 38h104v1h-104z"
-      ></path>
-      <path
-        fill="#90A897"
-        d="M58 42h9v1h-9zM7 43h11v1h-11zM54 43h17v1h-17zM2 44h21v1h-21zM50 44h25v1h-25zM0 45h30v1h-30zM44 45h37v1h-37zM0 46h104v1h-104z"
-      ></path>
+      <rect width="104" height="28" fill="#F7F3E8"></rect>
+      <path fill="#F4E8D2" d="M62 1h2v1h-2zM60 2h6v1h-6zM59 3h8v1h-8zM59 4h8v1h-8zM58 5h10v1h-10zM58 6h10v1h-10zM59 7h8v1h-8zM59 8h8v1h-8zM60 9h6v1h-6zM62 10h2v1h-2z"></path>
+      <path fill="#FDFBF4" d="M72 3h2v1h-2zM40 4h6v1h-6zM70 4h7v1h-7zM38 5h11v1h-11zM68 5h11v1h-11zM18 6h2v1h-2zM36 6h15v1h-15zM16 7h7v1h-7zM14 8h11v1h-11z"></path>
+      <path fill="#EFE9DA" d="M70 6h6v1h-6zM38 7h10v1h-10zM16 8h6v1h-6z"></path>
+      <path fill="#4E4A42" d="M24 7h1v1h-1zM28 7h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM26 9h1v1h-1zM36 9h1v1h-1zM40 9h1v1h-1zM39 10h1v1h-1z"></path>
+      <path fill="#DFE4D8" d="M20 10h5v1h-5zM68 10h7v1h-7zM18 11h21v1h-21zM57 11h3v1h-3zM64 11h13v1h-13zM102 11h2v1h-2zM0 12h3v1h-3zM16 12h25v1h-25zM53 12h26v1h-26zM100 12h4v1h-4zM0 13h104v1h-104zM0 14h104v1h-104zM0 15h104v1h-104zM0 16h104v1h-104zM0 17h104v1h-104zM0 18h104v1h-104zM0 19h104v1h-104zM0 20h104v1h-104zM0 21h104v1h-104zM0 22h104v1h-104zM0 23h104v1h-104zM0 24h104v1h-104zM0 25h104v1h-104zM0 26h104v1h-104zM0 27h104v1h-104z"></path>
+      <path fill="#C7D3C5" d="M28 13h10v1h-10zM71 13h9v1h-9zM25 14h14v1h-14zM69 14h15v1h-15zM88 14h6v1h-6zM12 15h29v1h-29zM67 15h30v1h-30zM0 16h104v1h-104zM0 17h104v1h-104zM0 18h104v1h-104zM0 19h104v1h-104zM0 20h104v1h-104zM0 21h104v1h-104zM0 22h104v1h-104zM0 23h104v1h-104zM0 24h104v1h-104zM0 25h104v1h-104zM0 26h104v1h-104zM0 27h104v1h-104z"></path>
+      <path fill="#ABBDAD" d="M26 16h8v1h-8zM43 16h8v1h-8zM89 16h13v1h-13zM24 17h30v1h-30zM87 17h17v1h-17zM1 18h3v1h-3zM22 18h33v1h-33zM85 18h19v1h-19zM0 19h104v1h-104zM0 20h104v1h-104zM0 21h104v1h-104zM0 22h104v1h-104zM0 23h104v1h-104zM0 24h104v1h-104zM0 25h104v1h-104zM0 26h104v1h-104zM0 27h104v1h-104z"></path>
+      <path fill="#90A897" d="M54 20h8v1h-8zM32 21h34v1h-34zM0 22h104v1h-104zM0 23h104v1h-104zM0 24h104v1h-104zM0 25h104v1h-104zM0 26h104v1h-104zM0 27h104v1h-104z"></path>
     </svg>
-    <figcaption>
+    {title && (
+      <div class="pixel-inscription">
+        <h1 class="pixel-inscription-title">{title}</h1>
+        {description && <p class="pixel-inscription-desc">{description}</p>}
+        {seal.length > 0 && (
+          <span class="pixel-seal" aria-hidden="true">
+            {seal.map((char) => <span>{char}</span>)}
+          </span>
+        )}
+      </div>
+    )}
+    <figcaption class="pixel-caption">
       <span>SCENE 01</span>
       <span>远山 · 归鸟 · 淡日</span>
     </figcaption>
